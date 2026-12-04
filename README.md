@@ -6,6 +6,8 @@ A 4,096 bit single port SRAM designed at the transistor level in Cadence's gener
 
 The macro is 111.3 × 44.8 µm. The two 64 × 32 arrays are on the left and right with the row decoder between them. Column I/O, control and the pins are along the bottom.
 
+A full resolution render of the layout is in [img/layout_full.png](img/layout_full.png) (7000 px wide, zoom in to see individual cells).
+
 ## Results
 
 Measured at 1.0 V, 70 °C, typical devices. FO4 at this corner is 34 ps.
@@ -36,6 +38,19 @@ GPDK045 is a teaching kit, so none of this was fabricated. These are post layout
 - All inputs and outputs are registered. All 42 pins are on the bottom edge at a 4.4 µm pitch.
 
 ![Read path](img/read_path.png)
+
+## Interface
+
+| Pin | Direction | Description |
+|---|---|---|
+| A<7:0> | in | Address. A<7:2> picks the row, A<1:0> picks the column |
+| D_input<15:0> | in | Write data |
+| RD, WR | in | Read and write request. Both low is a no op |
+| CLK, CLK_B | in | Clock and its complement |
+| D_output<15:0> | out | Read data |
+| VDD, VSS | supply | 1.0 V nominal |
+
+All inputs are captured on the rising edge of CLK. Read data is valid shortly after the next rising edge and holds until the next read.
 
 ## Column I/O
 
@@ -84,6 +99,21 @@ Output (sense enable, sense amp output, clock, data out):
 
 As a sanity check on the bitline numbers: 31 µA of cell current for 132 ps into 13.8 fF would give about 0.30 V, which is twice what the simulation shows. The difference is mostly the keeper (it pushes back about 4.5 µA while the bitline is high) and the fact that the word line is still ramping for the first 40 ps or so. Including those gets the estimate down to about 0.17 V. The rest is charge sharing with the sense amp input nodes when the column mux turns on.
 
+## Write timing
+
+A write uses the same decode path as a read. The write driver pulls one bitline of the selected column low before the word line opens, and holds it until after the word line has closed.
+
+![Write waveform](img/write_waveform.png)
+
+| Event | Time (ps after the clock edge) |
+|---|---|
+| Write enable on, bitline starts to fall | 363 |
+| Word line on | 425 |
+| Cell flips | 656 to 680 |
+| Word line off | 745 |
+| Write enable off (45 ps into the next cycle) | 861 |
+| Precharge on, bitline pulled back to VDD | 934 |
+
 ## Control
 
 The control block makes four signals from the clock: word line enable (WLEN), sense enable (SE), write enable (WE) and the bitline reset. The logic for each one is written on the schematic.
@@ -104,6 +134,10 @@ The orderings that have to hold, and how much margin each one has:
 | Address settled before WLEN opens the predecoder | 82 ps |
 
 The word line is held on until the clock falls, and SE is timed from that same falling edge. This matters for the slow clock requirement. An earlier version turned the word line off sooner to save bitline power. At a long clock period the keepers then pulled both bitlines back up before SE fired and every read failed. Holding the word line fixed that and cost nothing at the target clock.
+
+The same read with a 100 µs clock period (50 µs per half cycle). The word line comes on 416 ps after the clock rises and stays on for the whole high phase, and SE fires 160 ps after the clock falls:
+
+![Read with a slow clock](img/slow_clock_read_waveform.png)
 
 ## Getting the extracted layout to work
 
@@ -180,6 +214,10 @@ The floorplan is T shaped. With the decoder in the middle, each word line is hal
 | Pin routing strip | 150 |
 | Total bounding box | 4,986 |
 
+Close up of the middle of the bottom edge, rendered from the GDS: the foot of the row decoder, the predecoder, column select, control core and address flops, with the column I/O rows on either side.
+
+![Layout detail](img/layout_detail.png)
+
 Row decoder (64 rows, a NAND2 and two word line drivers per row) and predecoder:
 
 <p>
@@ -218,6 +256,10 @@ Before the full layout existed the wires were modeled by hand, first as lumped c
 
 Everything was run on the extracted layout. Inputs are driven with realistic slews, every output has a load on it, and each read is checked automatically.
 
+The whole worst case run, 34 cycles of writes and reads at the 816 ps clock:
+
+![Worst case vector, whole run](img/worst_case_vector_overview.png)
+
 | Test | What it is for | Result |
 |---|---|---|
 | Functional, 1.0 V / 70 °C, 816 ps clock | boundary addresses, checkerboard data, overwrites, address isolation | 34 / 34 reads |
@@ -235,6 +277,16 @@ Everything was run on the extracted layout. Inputs are driven with realistic sle
 Timing SE from the clock means there is no replica column to design and match, and checking timing at each corner is simple. The downside is that the read can never finish earlier than the clock lets it. A self timed version was estimated to save around 0.05 mW and would have needed a new control block and output stage, so it was not worth it.
 
 A full flop on the output was too slow for the 3 FO4 window (110 ps vs 86 ps in schematic). Since the SR latch already holds its value while the clock is high, using it as the master and adding one latch was faster and saved 8 transistors per bit.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `sram_top.gds` | The full layout of the macro (top cell `TOP_SRAM_INT`), all hierarchy included |
+| `sram_top.lyp` | Layer colors for viewing the GDS in KLayout |
+| `TOP_SRAM_INT.cdl` | CDL netlist of the top schematic |
+
+To look at the layout, install [KLayout](https://www.klayout.de) and run `klayout sram_top.gds -l sram_top.lyp`, or open the GDS and then use File > Load Layer Properties. The layers are labeled by their GDS numbers.
 
 ## Tools
 
