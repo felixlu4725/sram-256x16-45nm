@@ -1,0 +1,1478 @@
+************************************************************************
+* auCdl Netlist:
+* 
+* Library Name:  SRAM
+* Top Cell Name: TOP_SRAM_INT
+* View Name:     schematic
+* Netlisted on:  Dec  3 14:59:38 2026
+************************************************************************
+
+*.BIPOLAR
+*.RESI = 2000 
+*.RESVAL
+*.CAPVAL
+*.DIOPERI
+*.DIOAREA
+*.EQUATION
+*.SCALE METER
+*.MEGA
+.PARAM
+
+
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_inv_cs1_row
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_inv_cs1_row IN OUT VDD VSS
+*.PININFO IN:I OUT:O VDD:B VSS:B
+MNM0 OUT IN VSS VSS nmos1v m=1 l=45n w=160n
+MPM0 OUT IN VDD VDD pmos1v m=1 l=45n w=320n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_inv_cs2_row
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_inv_cs2_row IN OUT VDD VSS
+*.PININFO IN:I OUT:O VDD:B VSS:B
+MNM0 OUT IN VSS VSS nmos1v m=1 l=45n w=320n
+MPM0 OUT IN VDD VDD pmos1v m=1 l=45n w=640n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_nand2_row
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_nand2_row A B OUT VDD VSS
+*.PININFO A:I B:I OUT:O VDD:B VSS:B
+MNM1 net2 B VSS VSS nmos1v m=1 l=45n w=240n
+MNM0 OUT A net2 VSS nmos1v m=1 l=45n w=240n
+MPM1 OUT A VDD VDD pmos1v m=1 l=45n w=240n
+MPM0 OUT B VDD VDD pmos1v m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_dec2_4_b_row
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_dec2_4_b_row In<1> In<0> In_b<1> In_b<0> OUT<3> OUT<2> OUT<1> 
++ OUT<0> VDD VSS
+*.PININFO In<1>:I In<0>:I In_b<1>:I In_b<0>:I OUT<3>:O OUT<2>:O OUT<1>:O 
+*.PININFO OUT<0>:O VDD:B VSS:B
+XI3 In<0> In<1> OUT<3> VDD VSS / LO_nand2_row
+XI2 In_b<0> In<1> OUT<1> VDD VSS / LO_nand2_row
+XI1 In<0> In_b<1> OUT<2> VDD VSS / LO_nand2_row
+XI0 In_b<0> In_b<1> OUT<0> VDD VSS / LO_nand2_row
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_inv_cs8_row
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_inv_cs8_row IN OUT VDD VSS
+*.PININFO IN:I OUT:O VDD:B VSS:B
+MNM0 OUT IN VSS VSS nmos1v m=1 l=45n w=1.28u
+MPM0 OUT IN VDD VDD pmos1v m=1 l=45n w=2.56u
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_inv_cs3_row
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_inv_cs3_row IN OUT VDD VSS
+*.PININFO IN:I OUT:O VDD:B VSS:B
+MNM0 OUT IN VSS VSS nmos1v m=1 l=45n w=480n
+MPM0 OUT IN VDD VDD pmos1v m=1 l=45n w=960n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_and2_row
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_and2_row A B OUT VDD VSS
+*.PININFO A:I B:I OUT:O VDD:B VSS:B
+MNM2 OUT net2 VSS VSS nmos1v m=1 l=45n w=120n
+MNM1 net2 A net1 VSS nmos1v m=1 l=45n w=120n
+MNM0 net1 B VSS VSS nmos1v m=1 l=45n w=120n
+MPM2 OUT net2 VDD VDD pmos1v m=1 l=45n w=240n
+MPM1 net2 B VDD VDD pmos1v m=1 l=45n w=120n
+MPM0 net2 A VDD VDD pmos1v m=1 l=45n w=120n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_dec2_4_row
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_dec2_4_row In<1> In<0> In_b<1> In_b<0> OUT<3> OUT<2> OUT<1> OUT<0> 
++ VDD VSS
+*.PININFO In<1>:I In<0>:I In_b<1>:I In_b<0>:I OUT<3>:O OUT<2>:O OUT<1>:O 
+*.PININFO OUT<0>:O VDD:B VSS:B
+XI3 In<0> In<1> OUT<3> VDD VSS / LO_and2_row
+XI2 In_b<0> In<1> OUT<1> VDD VSS / LO_and2_row
+XI1 In<0> In_b<1> OUT<2> VDD VSS / LO_and2_row
+XI0 In_b<0> In_b<1> OUT<0> VDD VSS / LO_and2_row
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_col_select
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_col_select In<1> In<0> In_b<1> In_b<0> RSEL_b_L<3> RSEL_b_L<2> 
++ RSEL_b_L<1> RSEL_b_L<0> RSEL_b_R<3> RSEL_b_R<2> RSEL_b_R<1> RSEL_b_R<0> VDD 
++ VSS WSEL_L<3> WSEL_L<2> WSEL_L<1> WSEL_L<0> WSEL_R<3> WSEL_R<2> WSEL_R<1> 
++ WSEL_R<0>
+*.PININFO In<1>:I In<0>:I In_b<1>:I In_b<0>:I RSEL_b_L<3>:O RSEL_b_L<2>:O 
+*.PININFO RSEL_b_L<1>:O RSEL_b_L<0>:O RSEL_b_R<3>:O RSEL_b_R<2>:O 
+*.PININFO RSEL_b_R<1>:O RSEL_b_R<0>:O WSEL_L<3>:O WSEL_L<2>:O WSEL_L<1>:O 
+*.PININFO WSEL_L<0>:O WSEL_R<3>:O WSEL_R<2>:O WSEL_R<1>:O WSEL_R<0>:O VDD:B 
+*.PININFO VSS:B
+XI4<3> net6<0> rsel_pre<3> VDD VSS / LO_inv_cs1_row
+XI4<2> net6<1> rsel_pre<2> VDD VSS / LO_inv_cs1_row
+XI4<1> net6<2> rsel_pre<1> VDD VSS / LO_inv_cs1_row
+XI4<0> net6<3> rsel_pre<0> VDD VSS / LO_inv_cs1_row
+XI5R<3> rsel_pre<3> RSEL_b_R<3> VDD VSS / LO_inv_cs2_row
+XI5R<2> rsel_pre<2> RSEL_b_R<2> VDD VSS / LO_inv_cs2_row
+XI5R<1> rsel_pre<1> RSEL_b_R<1> VDD VSS / LO_inv_cs2_row
+XI5R<0> rsel_pre<0> RSEL_b_R<0> VDD VSS / LO_inv_cs2_row
+XI5L<3> rsel_pre<3> RSEL_b_L<3> VDD VSS / LO_inv_cs2_row
+XI5L<2> rsel_pre<2> RSEL_b_L<2> VDD VSS / LO_inv_cs2_row
+XI5L<1> rsel_pre<1> RSEL_b_L<1> VDD VSS / LO_inv_cs2_row
+XI5L<0> rsel_pre<0> RSEL_b_L<0> VDD VSS / LO_inv_cs2_row
+XI1 In<1> In<0> In_b<1> In_b<0> net6<0> net6<1> net6<2> net6<3> VDD VSS / 
++ LO_dec2_4_b_row
+XI3R<3> wsel_pre<3> WSEL_R<3> VDD VSS / LO_inv_cs8_row
+XI3R<2> wsel_pre<2> WSEL_R<2> VDD VSS / LO_inv_cs8_row
+XI3R<1> wsel_pre<1> WSEL_R<1> VDD VSS / LO_inv_cs8_row
+XI3R<0> wsel_pre<0> WSEL_R<0> VDD VSS / LO_inv_cs8_row
+XI3L<3> wsel_pre<3> WSEL_L<3> VDD VSS / LO_inv_cs8_row
+XI3L<2> wsel_pre<2> WSEL_L<2> VDD VSS / LO_inv_cs8_row
+XI3L<1> wsel_pre<1> WSEL_L<1> VDD VSS / LO_inv_cs8_row
+XI3L<0> wsel_pre<0> WSEL_L<0> VDD VSS / LO_inv_cs8_row
+XI2<3> net3<0> wsel_pre<3> VDD VSS / LO_inv_cs3_row
+XI2<2> net3<1> wsel_pre<2> VDD VSS / LO_inv_cs3_row
+XI2<1> net3<2> wsel_pre<1> VDD VSS / LO_inv_cs3_row
+XI2<0> net3<3> wsel_pre<0> VDD VSS / LO_inv_cs3_row
+XI0 In<1> In<0> In_b<1> In_b<0> net3<0> net3<1> net3<2> net3<3> VDD VSS / 
++ LO_dec2_4_row
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_inv_blrst
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_inv_blrst IN OUT VDD VSS
+*.PININFO IN:I OUT:O VDD:B VSS:B
+MNM0 OUT IN VSS VSS nmos1v m=1 l=45n w=5.76u
+MPM0 OUT IN VDD VDD pmos1v m=1 l=45n w=11.52u
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_inv_x16
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_inv_x16 IN OUT VDD VSS
+*.PININFO IN:I OUT:O VDD:B VSS:B
+MNM0 OUT IN VSS VSS nmos1v m=1 l=45n w=1.92u
+MPM0 OUT IN VDD VDD pmos1v m=1 l=45n w=3.84u
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_ctrl_blrst_drv
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_ctrl_blrst_drv BLRST_IN BL_RST_b_L BL_RST_b_R VDD VSS
+*.PININFO BLRST_IN:I BL_RST_b_L:O BL_RST_b_R:O VDD:B VSS:B
+XI2 blrst_pre BL_RST_b_L VDD VSS / LO_inv_blrst
+XI0 blrst_pre BL_RST_b_R VDD VSS / LO_inv_blrst
+XI1 BLRST_IN blrst_pre VDD VSS / LO_inv_x16
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_inv_we_h
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_inv_we_h IN OUT VDD VSS
+*.PININFO IN:I OUT:O VDD:B VSS:B
+MNM0 OUT IN VSS VSS nmos1v m=1 l=45n w=1.62u
+MPM0 OUT IN VDD VDD pmos1v m=1 l=45n w=3.24u
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_inv_se_h
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_inv_se_h IN OUT VDD VSS
+*.PININFO IN:I OUT:O VDD:B VSS:B
+MNM0 OUT IN VSS VSS nmos1v m=1 l=45n w=3.6u
+MPM0 OUT IN VDD VDD pmos1v m=1 l=45n w=7.2u
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_ctrl_band_drv
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_ctrl_band_drv SE_IN SE_L SE_R VDD VSS WE_IN WE_L WE_R
+*.PININFO SE_IN:I WE_IN:I SE_L:O SE_R:O WE_L:O WE_R:O VDD:B VSS:B
+XI1L WE_IN WE_L VDD VSS / LO_inv_we_h
+XI1R WE_IN WE_R VDD VSS / LO_inv_we_h
+XI0R SE_IN SE_R VDD VSS / LO_inv_se_h
+XI0L SE_IN SE_L VDD VSS / LO_inv_se_h
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_nand2_x1
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_nand2_x1 A B OUT VDD VSS
+*.PININFO A:I B:I OUT:O VDD:B VSS:B
+MNM1 net2 B VSS VSS nmos1v m=1 l=45n w=240n
+MNM0 OUT A net2 VSS nmos1v m=1 l=45n w=240n
+MPM1 OUT A VDD VDD pmos1v m=1 l=45n w=240n
+MPM0 OUT B VDD VDD pmos1v m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_nor2_x3
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_nor2_x3 A B OUT VDD VSS
+*.PININFO A:I B:I OUT:O VDD:B VSS:B
+MNM1 OUT B VSS VSS nmos1v m=1 l=45n w=360n
+MNM0 OUT A VSS VSS nmos1v m=1 l=45n w=360n
+MPM1 OUT A net1 VDD pmos1v m=1 l=45n w=1440n
+MPM0 net1 B VDD VDD pmos1v m=1 l=45n w=1440n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_nand2_x2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_nand2_x2 A B OUT VDD VSS
+*.PININFO A:I B:I OUT:O VDD:B VSS:B
+MNM1 net2 B VSS VSS nmos1v m=1 l=45n w=480n
+MNM0 OUT A net2 VSS nmos1v m=1 l=45n w=480n
+MPM1 OUT A VDD VDD pmos1v m=1 l=45n w=480n
+MPM0 OUT B VDD VDD pmos1v m=1 l=45n w=480n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_inv_x5_ctrl
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_inv_x5_ctrl IN OUT VDD VSS
+*.PININFO IN:I OUT:O VDD:B VSS:B
+MNM0 OUT IN VSS VSS nmos1v m=1 l=45n w=600n
+MPM0 OUT IN VDD VDD pmos1v m=1 l=45n w=1200n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_nor2_x1_ctrl
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_nor2_x1_ctrl A B OUT VDD VSS
+*.PININFO A:I B:I OUT:O VDD:B VSS:B
+MNM1 OUT B VSS VSS nmos1v m=1 l=45n w=120n
+MNM0 OUT A VSS VSS nmos1v m=1 l=45n w=120n
+MPM1 OUT A net1 VDD pmos1v m=1 l=45n w=480n
+MPM0 net1 B VDD VDD pmos1v m=1 l=45n w=480n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_inv_x4
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_inv_x4 IN OUT VDD VSS
+*.PININFO IN:I OUT:O VDD:B VSS:B
+MNM0 OUT IN VSS VSS nmos1v m=1 l=45n w=480n
+MPM0 OUT IN VDD VDD pmos1v m=1 l=45n w=960n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_inv_x8_ctrl
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_inv_x8_ctrl IN OUT VDD VSS
+*.PININFO IN:I OUT:O VDD:B VSS:B
+MNM0 OUT IN VSS VSS nmos1v m=1 l=45n w=960n
+MPM0 OUT IN VDD VDD pmos1v m=1 l=45n w=1920n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_inv_x20_ctrl
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_inv_x20_ctrl IN OUT VDD VSS
+*.PININFO IN:I OUT:O VDD:B VSS:B
+MNM0 OUT IN VSS VSS nmos1v m=1 l=45n w=2400n
+MPM0 OUT IN VDD VDD pmos1v m=1 l=45n w=4800n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_nor2_x3c
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_nor2_x3c A B OUT VDD VSS
+*.PININFO A:I B:I OUT:O VDD:B VSS:B
+MNM1 OUT B VSS VSS nmos1v m=1 l=45n w=360n
+MNM0 OUT A VSS VSS nmos1v m=1 l=45n w=360n
+MPM1 OUT A net1 VDD pmos1v m=1 l=45n w=1440n
+MPM0 net1 B VDD VDD pmos1v m=1 l=45n w=1440n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_inv_x1_ctrl
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_inv_x1_ctrl IN OUT VDD VSS
+*.PININFO IN:I OUT:O VDD:B VSS:B
+MNM0 OUT IN VSS VSS nmos1v m=1 l=45n w=120n
+MPM0 OUT IN VDD VDD pmos1v m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_nor2_x6
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_nor2_x6 A B OUT VDD VSS
+*.PININFO A:I B:I OUT:O VDD:B VSS:B
+MNM1 OUT B VSS VSS nmos1v m=1 l=45n w=720n
+MNM0 OUT A VSS VSS nmos1v m=1 l=45n w=720n
+MPM1 OUT A net1 VDD pmos1v m=1 l=45n w=2880n
+MPM0 net1 B VDD VDD pmos1v m=1 l=45n w=2880n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_ctrl_core
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_ctrl_core BLRST_IN CLK RD_Q SE_IN VDD VSS WE_IN WLEN WR_Q
+*.PININFO CLK:I RD_Q:I WR_Q:I BLRST_IN:O SE_IN:O WE_IN:O WLEN:O VDD:B VSS:B
+XI3 CLKD3 RD_Q P VDD VSS / LO_nand2_x1
+XI1 wg ACC_b wl_pre VDD VSS / LO_nor2_x3
+XIWG CLKD CLK wg VDD VSS / LO_nand2_x2
+XI31 wed_a WE_IN VDD VSS / LO_inv_x5_ctrl
+XI22 N2 WR_b wed_a VDD VSS / LO_nor2_x1_ctrl
+XI4 CLKDr CLKD2 N2 VDD VSS / LO_nor2_x1_ctrl
+XISX0 CLK net1 VDD VSS / LO_inv_x4
+XISX3 net1 CLKx VDD VSS / LO_inv_x4
+XI9 net2 CLKD VDD VSS / LO_inv_x4
+XI6 net32 CLKD3 VDD VSS / LO_inv_x4
+XI20 wl_pre net12 VDD VSS / LO_inv_x8_ctrl
+XI29 se_pre SE_IN VDD VSS / LO_inv_x20_ctrl
+XI21 net12 WLEN VDD VSS / LO_inv_x20_ctrl
+XI5 CLKDr CLKD3 N3 VDD VSS / LO_nor2_x3c
+XIDR2 CLKDr_n CLKDr VDD VSS / LO_inv_x1_ctrl
+XI19 WR_Q WR_b VDD VSS / LO_inv_x1_ctrl
+XIDLY net27 CLKD2 VDD VSS / LO_inv_x1_ctrl
+XIDR1 CLKD CLKDr_n VDD VSS / LO_inv_x1_ctrl
+XI11 net21 net27 VDD VSS / LO_inv_x1_ctrl
+XI2 CLKD2 net32 VDD VSS / LO_inv_x1_ctrl
+XID1b0 CLK net2 VDD VSS / LO_inv_x1_ctrl
+XI7 net20 net21 VDD VSS / LO_inv_x1_ctrl
+XID1 CLKD net20 VDD VSS / LO_inv_x1_ctrl
+XI28N P CLKx se_pre VDD VSS / LO_nor2_x6
+XI25 N3 ACC_b BLRST_IN VDD VSS / LO_nor2_x6
+XI0 RD_Q WR_Q ACC_b VDD VSS / LO_nor2_x6
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    colmux_rd4
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT colmux_rd4 BL<3> BL<2> BL<1> BL<0> BLB<3> BLB<2> BLB<1> BLB<0> 
++ RSEL_b<3> RSEL_b<2> RSEL_b<1> RSEL_b<0> SBL SBLB VDD
+*.PININFO BL<3>:I BL<2>:I BL<1>:I BL<0>:I BLB<3>:I BLB<2>:I BLB<1>:I BLB<0>:I 
+*.PININFO RSEL_b<3>:I RSEL_b<2>:I RSEL_b<1>:I RSEL_b<0>:I SBL:O SBLB:O VDD:B
+MMPR3 BLB<3> RSEL_b<3> SBLB VDD pmos1v m=1 l=45n w=240n
+MMPL3 BL<3> RSEL_b<3> SBL VDD pmos1v m=1 l=45n w=240n
+MMPR2 BLB<2> RSEL_b<2> SBLB VDD pmos1v m=1 l=45n w=240n
+MMPL2 BL<2> RSEL_b<2> SBL VDD pmos1v m=1 l=45n w=240n
+MMPR1 BLB<1> RSEL_b<1> SBLB VDD pmos1v m=1 l=45n w=240n
+MMPL1 BL<1> RSEL_b<1> SBL VDD pmos1v m=1 l=45n w=240n
+MMPR0 BLB<0> RSEL_b<0> SBLB VDD pmos1v m=1 l=45n w=240n
+MMPL0 BL<0> RSEL_b<0> SBL VDD pmos1v m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    colmux_wr4
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT colmux_wr4 BL<3> BL<2> BL<1> BL<0> BLB<3> BLB<2> BLB<1> BLB<0> VSS WBL 
++ WBLB WSEL<3> WSEL<2> WSEL<1> WSEL<0>
+*.PININFO WBL:I WBLB:I WSEL<3>:I WSEL<2>:I WSEL<1>:I WSEL<0>:I BL<3>:B BL<2>:B 
+*.PININFO BL<1>:B BL<0>:B BLB<3>:B BLB<2>:B BLB<1>:B BLB<0>:B VSS:B
+MMNR3 BLB<3> WSEL<3> WBLB VSS nmos1v m=1 l=45n w=960n
+MMNL3 BL<3> WSEL<3> WBL VSS nmos1v m=1 l=45n w=960n
+MMNR2 BLB<2> WSEL<2> WBLB VSS nmos1v m=1 l=45n w=960n
+MMNL2 BL<2> WSEL<2> WBL VSS nmos1v m=1 l=45n w=960n
+MMNR1 BLB<1> WSEL<1> WBLB VSS nmos1v m=1 l=45n w=960n
+MMNL1 BL<1> WSEL<1> WBL VSS nmos1v m=1 l=45n w=960n
+MMNR0 BLB<0> WSEL<0> WBLB VSS nmos1v m=1 l=45n w=960n
+MMNL0 BL<0> WSEL<0> WBL VSS nmos1v m=1 l=45n w=960n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_and2_x1_wd
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_and2_x1_wd A B OUT VDD VSS
+*.PININFO A:I B:I OUT:O VDD:B VSS:B
+MNM2 OUT net2 VSS VSS nmos1v m=1 l=45n w=120n
+MNM1 net2 A net1 VSS nmos1v m=1 l=45n w=120n
+MNM0 net1 B VSS VSS nmos1v m=1 l=45n w=120n
+MPM2 OUT net2 VDD VDD pmos1v m=1 l=45n w=240n
+MPM1 net2 B VDD VDD pmos1v m=1 l=45n w=120n
+MPM0 net2 A VDD VDD pmos1v m=1 l=45n w=120n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    write_drv
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT write_drv DIN DIN_b VDD VSS WBL WBLB WE
+*.PININFO DIN:I DIN_b:I WE:I VDD:B VSS:B WBL:B WBLB:B
+XI1 WE DIN net2 VDD VSS / LO_and2_x1_wd
+XI0 WE DIN_b net1 VDD VSS / LO_and2_x1_wd
+MNM1 WBLB net2 VSS VSS nmos1v m=1 l=45n w=960n
+MNM0 WBL net1 VSS VSS nmos1v m=1 l=45n w=960n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    DFF
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT DFF D EN EN_B OUT OUT_B VDD VSS
+*.PININFO D:I EN:I EN_B:I OUT:O OUT_B:O VDD:B VSS:B
+MNM7 net2 EN_B OUT VSS nmos1v m=1 l=45n w=120n
+MNM6 net1 EN net12 VSS nmos1v m=1 l=45n w=120n
+MNM5 OUT OUT_B VSS VSS nmos1v m=1 l=45n w=120n
+MNM4 OUT_B net2 VSS VSS nmos1v m=1 l=45n w=120n
+MNM3 net2 EN net12 VSS nmos1v m=1 l=45n w=120n
+MNM2 net12 net8 VSS VSS nmos1v m=1 l=45n w=120n
+MNM1 net8 net1 VSS VSS nmos1v m=1 l=45n w=120n
+MNM0 net1 EN_B D VSS nmos1v m=1 l=45n w=120n
+MPM7 net2 EN OUT VDD pmos1v m=1 l=45n w=240n
+MPM6 net1 EN_B net12 VDD pmos1v m=1 l=45n w=240n
+MPM5 net2 EN_B net12 VDD pmos1v m=1 l=45n w=240n
+MPM4 OUT OUT_B VDD VDD pmos1v m=1 l=45n w=240n
+MPM3 OUT_B net2 VDD VDD pmos1v m=1 l=45n w=240n
+MPM2 net1 EN D VDD pmos1v m=1 l=45n w=240n
+MPM1 net12 net8 VDD VDD pmos1v m=1 l=45n w=240n
+MPM0 net8 net1 VDD VDD pmos1v m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_nand2_x2_sa
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_nand2_x2_sa A B OUT VDD VSS
+*.PININFO A:I B:I OUT:O VDD:B VSS:B
+MNM1 net2 B VSS VSS nmos1v m=1 l=45n w=480n
+MNM0 OUT A net2 VSS nmos1v m=1 l=45n w=480n
+MPM1 OUT A VDD VDD pmos1v m=1 l=45n w=480n
+MPM0 OUT B VDD VDD pmos1v m=1 l=45n w=480n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    sa_strongarm
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT sa_strongarm CLK D D_b Q Q_b VDD VSS
+*.PININFO CLK:I D:I D_b:I Q:O Q_b:O VDD:B VSS:B
+MNM4 net6 CLK VSS VSS nmos1v m=1 l=45n w=960n
+MNM3 net5 D_b net6 VSS nmos1v m=1 l=45n w=480n
+MNM2 net1 D net6 VSS nmos1v m=1 l=45n w=480n
+MNM1 net3 net2 net1 VSS nmos1v m=1 l=45n w=360n
+MNM0 net2 net3 net5 VSS nmos1v m=1 l=45n w=360n
+MPM3 net2 CLK VDD VDD pmos1v m=1 l=45n w=240n
+MPM2 net3 CLK VDD VDD pmos1v m=1 l=45n w=240n
+MPM1 net3 net2 VDD VDD pmos1v m=1 l=45n w=240n
+MPM0 net2 net3 VDD VDD pmos1v m=1 l=45n w=240n
+XI1 net2 Q Q_b VDD VSS / LO_nand2_x2_sa
+XI0 net3 Q_b Q VDD VSS / LO_nand2_x2_sa
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    DFF_out
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT DFF_out D EN EN_B OUT OUT_B VDD VSS
+*.PININFO D:I EN:I EN_B:I OUT:O OUT_B:O VDD:B VSS:B
+MNM5 net3 OUT VSS VSS nmos1v m=1 l=45n w=120n
+MNM2 net12 D VSS VSS nmos1v m=1 l=45n w=1.44u
+MNM4 OUT OUT_B VSS VSS nmos1v m=1 l=45n w=1.2u
+MNM7 OUT_B EN_B net3 VSS nmos1v m=1 l=45n w=120n
+MNM3 OUT_B EN net12 VSS nmos1v m=1 l=45n w=950n
+MPM4 net3 OUT VDD VDD pmos1v m=1 l=45n w=240n
+MPM1 net12 D VDD VDD pmos1v m=1 l=45n w=2.88u
+MPM3 OUT OUT_B VDD VDD pmos1v m=1 l=45n w=1.925u
+MPM7 OUT_B EN net3 VDD pmos1v m=1 l=45n w=240n
+MPM5 OUT_B EN_B net12 VDD pmos1v m=1 l=45n w=1.925u
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    col_io_sz
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT col_io_sz BL<3> BL<2> BL<1> BL<0> BLB<3> BLB<2> BLB<1> BLB<0> D EN 
++ EN_B Q RSEL_b<3> RSEL_b<2> RSEL_b<1> RSEL_b<0> SE VDD VSS WE WSEL<3> WSEL<2> 
++ WSEL<1> WSEL<0>
+*.PININFO D:I EN:I EN_B:I RSEL_b<3>:I RSEL_b<2>:I RSEL_b<1>:I RSEL_b<0>:I SE:I 
+*.PININFO WE:I WSEL<3>:I WSEL<2>:I WSEL<1>:I WSEL<0>:I Q:O BL<3>:B BL<2>:B 
+*.PININFO BL<1>:B BL<0>:B BLB<3>:B BLB<2>:B BLB<1>:B BLB<0>:B VDD:B VSS:B
+XI1 BL<3> BL<2> BL<1> BL<0> BLB<3> BLB<2> BLB<1> BLB<0> RSEL_b<3> RSEL_b<2> 
++ RSEL_b<1> RSEL_b<0> SBL SBLB VDD / colmux_rd4
+XI2 BL<3> BL<2> BL<1> BL<0> BLB<3> BLB<2> BLB<1> BLB<0> VSS WBL WBLB WSEL<3> 
++ WSEL<2> WSEL<1> WSEL<0> / colmux_wr4
+XI4 DIN DIN_b VDD VSS WBL WBLB WE / write_drv
+XI0 D EN EN_B DIN DIN_b VDD VSS / DFF
+XI3 SE SBL SBLB SA_Q net1 VDD VSS / sa_strongarm
+XI6 SA_Q EN EN_B Q net2 VDD VSS / DFF_out
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    DFF_in_f
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT DFF_in_f D EN EN_B OUT OUT_B VDD VSS
+*.PININFO D:I EN:I EN_B:I OUT:O OUT_B:O VDD:B VSS:B
+MNM7 net2 EN_B OUT VSS nmos1v m=1 l=45n w=120n
+MNM6 net1 EN net12 VSS nmos1v m=1 l=45n w=120n
+MNM5 OUT OUT_B VSS VSS nmos1v m=1 l=45n w=360n
+MNM4 OUT_B net2 VSS VSS nmos1v m=1 l=45n w=720n
+MNM3 net2 EN net12 VSS nmos1v m=1 l=45n w=360n
+MNM2 net12 net8 VSS VSS nmos1v m=1 l=45n w=360n
+MNM1 net8 net1 VSS VSS nmos1v m=1 l=45n w=360n
+MNM0 net1 EN_B D VSS nmos1v m=1 l=45n w=120n
+MPM7 net2 EN OUT VDD pmos1v m=1 l=45n w=240n
+MPM6 net1 EN_B net12 VDD pmos1v m=1 l=45n w=240n
+MPM5 net2 EN_B net12 VDD pmos1v m=1 l=45n w=720n
+MPM4 OUT OUT_B VDD VDD pmos1v m=1 l=45n w=720n
+MPM3 OUT_B net2 VDD VDD pmos1v m=1 l=45n w=1.44u
+MPM2 net1 EN D VDD pmos1v m=1 l=45n w=240n
+MPM1 net12 net8 VDD VDD pmos1v m=1 l=45n w=720n
+MPM0 net8 net1 VDD VDD pmos1v m=1 l=45n w=720n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_inv_x8
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_inv_x8 IN OUT VDD VSS
+*.PININFO IN:I OUT:O VDD:B VSS:B
+MNM0 OUT IN VSS VSS nmos1v m=1 l=45n w=960n
+MPM0 OUT IN VDD VDD pmos1v m=1 l=45n w=1920n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_ff_rowR
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_ff_rowR A<4> A<3> A<2> A<1> A<0> A_FF<4> A_FF<3> A_FF<2> A_FF<1> 
++ A_FF<0> A_FF_B<4> A_FF_B<3> A_FF_B<2> A_FF_B<1> A_FF_B<0> CLK CLK_B VDD VSS
+*.PININFO A<4>:I A<3>:I A<2>:I A<1>:I A<0>:I CLK:I CLK_B:I A_FF<4>:O A_FF<3>:O 
+*.PININFO A_FF<2>:O A_FF<1>:O A_FF<0>:O A_FF_B<4>:O A_FF_B<3>:O A_FF_B<2>:O 
+*.PININFO A_FF_B<1>:O A_FF_B<0>:O VDD:B VSS:B
+XI0<4> A<4> CLK CLK_B aq<4> aqb<4> VDD VSS / DFF_in_f
+XI0<3> A<3> CLK CLK_B aq<3> aqb<3> VDD VSS / DFF_in_f
+XI0<2> A<2> CLK CLK_B aq<2> aqb<2> VDD VSS / DFF_in_f
+XI0<1> A<1> CLK CLK_B aq<1> aqb<1> VDD VSS / DFF_in_f
+XI0<0> A<0> CLK CLK_B aq<0> aqb<0> VDD VSS / DFF_in_f
+XI2<4> aq<4> A_FF_B<4> VDD VSS / LO_inv_x8
+XI2<3> aq<3> A_FF_B<3> VDD VSS / LO_inv_x8
+XI2<2> aq<2> A_FF_B<2> VDD VSS / LO_inv_x8
+XI2<1> aq<1> A_FF_B<1> VDD VSS / LO_inv_x8
+XI2<0> aq<0> A_FF_B<0> VDD VSS / LO_inv_x8
+XI1<4> aqb<4> A_FF<4> VDD VSS / LO_inv_x8
+XI1<3> aqb<3> A_FF<3> VDD VSS / LO_inv_x8
+XI1<2> aqb<2> A_FF<2> VDD VSS / LO_inv_x8
+XI1<1> aqb<1> A_FF<1> VDD VSS / LO_inv_x8
+XI1<0> aqb<0> A_FF<0> VDD VSS / LO_inv_x8
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    bitcell
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT bitcell BL BL_B Q Q_B VDD VSS WL
+*.PININFO WL:I BL:B BL_B:B Q:B Q_B:B VDD:B VSS:B
+MNM3 BL_B WL Q_B VSS nmos1v m=1 l=45n w=120n
+MNM2 BL WL Q VSS nmos1v m=1 l=45n w=120n
+MNM1 Q_B Q VSS VSS nmos1v m=1 l=45n w=240n
+MNM0 Q Q_B VSS VSS nmos1v m=1 l=45n w=240n
+MPM1 VDD Q Q_B VDD pmos1v m=1 l=45n w=120n
+MPM0 VDD Q_B Q VDD pmos1v m=1 l=45n w=120n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    bitcell_4x
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT bitcell_4x BL<3> BL<2> BL<1> BL<0> BL_B<3> BL_B<2> BL_B<1> BL_B<0> 
++ Q<15> Q<14> Q<13> Q<12> Q<11> Q<10> Q<9> Q<8> Q<7> Q<6> Q<5> Q<4> Q<3> Q<2> 
++ Q<1> Q<0> Q_B<15> Q_B<14> Q_B<13> Q_B<12> Q_B<11> Q_B<10> Q_B<9> Q_B<8> 
++ Q_B<7> Q_B<6> Q_B<5> Q_B<4> Q_B<3> Q_B<2> Q_B<1> Q_B<0> VDD VSS WL<3> WL<2> 
++ WL<1> WL<0>
+*.PININFO WL<3>:I WL<2>:I WL<1>:I WL<0>:I BL<3>:B BL<2>:B BL<1>:B BL<0>:B 
+*.PININFO BL_B<3>:B BL_B<2>:B BL_B<1>:B BL_B<0>:B Q<15>:B Q<14>:B Q<13>:B 
+*.PININFO Q<12>:B Q<11>:B Q<10>:B Q<9>:B Q<8>:B Q<7>:B Q<6>:B Q<5>:B Q<4>:B 
+*.PININFO Q<3>:B Q<2>:B Q<1>:B Q<0>:B Q_B<15>:B Q_B<14>:B Q_B<13>:B Q_B<12>:B 
+*.PININFO Q_B<11>:B Q_B<10>:B Q_B<9>:B Q_B<8>:B Q_B<7>:B Q_B<6>:B Q_B<5>:B 
+*.PININFO Q_B<4>:B Q_B<3>:B Q_B<2>:B Q_B<1>:B Q_B<0>:B VDD:B VSS:B
+XI2<3> BL<3> BL_B<3> Q<11> Q_B<11> VDD VSS WL<2> / bitcell
+XI2<2> BL<2> BL_B<2> Q<10> Q_B<10> VDD VSS WL<2> / bitcell
+XI2<1> BL<1> BL_B<1> Q<9> Q_B<9> VDD VSS WL<2> / bitcell
+XI2<0> BL<0> BL_B<0> Q<8> Q_B<8> VDD VSS WL<2> / bitcell
+XI7<3> BL<3> BL_B<3> Q<15> Q_B<15> VDD VSS WL<3> / bitcell
+XI7<2> BL<2> BL_B<2> Q<14> Q_B<14> VDD VSS WL<3> / bitcell
+XI7<1> BL<1> BL_B<1> Q<13> Q_B<13> VDD VSS WL<3> / bitcell
+XI7<0> BL<0> BL_B<0> Q<12> Q_B<12> VDD VSS WL<3> / bitcell
+XI0<3> BL<3> BL_B<3> Q<3> Q_B<3> VDD VSS WL<0> / bitcell
+XI0<2> BL<2> BL_B<2> Q<2> Q_B<2> VDD VSS WL<0> / bitcell
+XI0<1> BL<1> BL_B<1> Q<1> Q_B<1> VDD VSS WL<0> / bitcell
+XI0<0> BL<0> BL_B<0> Q<0> Q_B<0> VDD VSS WL<0> / bitcell
+XI1<3> BL<3> BL_B<3> Q<7> Q_B<7> VDD VSS WL<1> / bitcell
+XI1<2> BL<2> BL_B<2> Q<6> Q_B<6> VDD VSS WL<1> / bitcell
+XI1<1> BL<1> BL_B<1> Q<5> Q_B<5> VDD VSS WL<1> / bitcell
+XI1<0> BL<0> BL_B<0> Q<4> Q_B<4> VDD VSS WL<1> / bitcell
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    bitcell_8x
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT bitcell_8x BL<7> BL<6> BL<5> BL<4> BL<3> BL<2> BL<1> BL<0> BL_B<7> 
++ BL_B<6> BL_B<5> BL_B<4> BL_B<3> BL_B<2> BL_B<1> BL_B<0> Q<63> Q<62> Q<61> 
++ Q<60> Q<59> Q<58> Q<57> Q<56> Q<55> Q<54> Q<53> Q<52> Q<51> Q<50> Q<49> 
++ Q<48> Q<47> Q<46> Q<45> Q<44> Q<43> Q<42> Q<41> Q<40> Q<39> Q<38> Q<37> 
++ Q<36> Q<35> Q<34> Q<33> Q<32> Q<31> Q<30> Q<29> Q<28> Q<27> Q<26> Q<25> 
++ Q<24> Q<23> Q<22> Q<21> Q<20> Q<19> Q<18> Q<17> Q<16> Q<15> Q<14> Q<13> 
++ Q<12> Q<11> Q<10> Q<9> Q<8> Q<7> Q<6> Q<5> Q<4> Q<3> Q<2> Q<1> Q<0> Q_B<63> 
++ Q_B<62> Q_B<61> Q_B<60> Q_B<59> Q_B<58> Q_B<57> Q_B<56> Q_B<55> Q_B<54> 
++ Q_B<53> Q_B<52> Q_B<51> Q_B<50> Q_B<49> Q_B<48> Q_B<47> Q_B<46> Q_B<45> 
++ Q_B<44> Q_B<43> Q_B<42> Q_B<41> Q_B<40> Q_B<39> Q_B<38> Q_B<37> Q_B<36> 
++ Q_B<35> Q_B<34> Q_B<33> Q_B<32> Q_B<31> Q_B<30> Q_B<29> Q_B<28> Q_B<27> 
++ Q_B<26> Q_B<25> Q_B<24> Q_B<23> Q_B<22> Q_B<21> Q_B<20> Q_B<19> Q_B<18> 
++ Q_B<17> Q_B<16> Q_B<15> Q_B<14> Q_B<13> Q_B<12> Q_B<11> Q_B<10> Q_B<9> 
++ Q_B<8> Q_B<7> Q_B<6> Q_B<5> Q_B<4> Q_B<3> Q_B<2> Q_B<1> Q_B<0> VDD VSS WL<7> 
++ WL<6> WL<5> WL<4> WL<3> WL<2> WL<1> WL<0>
+*.PININFO WL<7>:I WL<6>:I WL<5>:I WL<4>:I WL<3>:I WL<2>:I WL<1>:I WL<0>:I 
+*.PININFO BL<7>:B BL<6>:B BL<5>:B BL<4>:B BL<3>:B BL<2>:B BL<1>:B BL<0>:B 
+*.PININFO BL_B<7>:B BL_B<6>:B BL_B<5>:B BL_B<4>:B BL_B<3>:B BL_B<2>:B 
+*.PININFO BL_B<1>:B BL_B<0>:B Q<63>:B Q<62>:B Q<61>:B Q<60>:B Q<59>:B Q<58>:B 
+*.PININFO Q<57>:B Q<56>:B Q<55>:B Q<54>:B Q<53>:B Q<52>:B Q<51>:B Q<50>:B 
+*.PININFO Q<49>:B Q<48>:B Q<47>:B Q<46>:B Q<45>:B Q<44>:B Q<43>:B Q<42>:B 
+*.PININFO Q<41>:B Q<40>:B Q<39>:B Q<38>:B Q<37>:B Q<36>:B Q<35>:B Q<34>:B 
+*.PININFO Q<33>:B Q<32>:B Q<31>:B Q<30>:B Q<29>:B Q<28>:B Q<27>:B Q<26>:B 
+*.PININFO Q<25>:B Q<24>:B Q<23>:B Q<22>:B Q<21>:B Q<20>:B Q<19>:B Q<18>:B 
+*.PININFO Q<17>:B Q<16>:B Q<15>:B Q<14>:B Q<13>:B Q<12>:B Q<11>:B Q<10>:B 
+*.PININFO Q<9>:B Q<8>:B Q<7>:B Q<6>:B Q<5>:B Q<4>:B Q<3>:B Q<2>:B Q<1>:B 
+*.PININFO Q<0>:B Q_B<63>:B Q_B<62>:B Q_B<61>:B Q_B<60>:B Q_B<59>:B Q_B<58>:B 
+*.PININFO Q_B<57>:B Q_B<56>:B Q_B<55>:B Q_B<54>:B Q_B<53>:B Q_B<52>:B 
+*.PININFO Q_B<51>:B Q_B<50>:B Q_B<49>:B Q_B<48>:B Q_B<47>:B Q_B<46>:B 
+*.PININFO Q_B<45>:B Q_B<44>:B Q_B<43>:B Q_B<42>:B Q_B<41>:B Q_B<40>:B 
+*.PININFO Q_B<39>:B Q_B<38>:B Q_B<37>:B Q_B<36>:B Q_B<35>:B Q_B<34>:B 
+*.PININFO Q_B<33>:B Q_B<32>:B Q_B<31>:B Q_B<30>:B Q_B<29>:B Q_B<28>:B 
+*.PININFO Q_B<27>:B Q_B<26>:B Q_B<25>:B Q_B<24>:B Q_B<23>:B Q_B<22>:B 
+*.PININFO Q_B<21>:B Q_B<20>:B Q_B<19>:B Q_B<18>:B Q_B<17>:B Q_B<16>:B 
+*.PININFO Q_B<15>:B Q_B<14>:B Q_B<13>:B Q_B<12>:B Q_B<11>:B Q_B<10>:B Q_B<9>:B 
+*.PININFO Q_B<8>:B Q_B<7>:B Q_B<6>:B Q_B<5>:B Q_B<4>:B Q_B<3>:B Q_B<2>:B 
+*.PININFO Q_B<1>:B Q_B<0>:B VDD:B VSS:B
+XI3 BL<7> BL<6> BL<5> BL<4> BL_B<7> BL_B<6> BL_B<5> BL_B<4> Q<31> Q<30> Q<29> 
++ Q<28> Q<27> Q<26> Q<25> Q<24> Q<23> Q<22> Q<21> Q<20> Q<19> Q<18> Q<17> 
++ Q<16> Q_B<31> Q_B<30> Q_B<29> Q_B<28> Q_B<27> Q_B<26> Q_B<25> Q_B<24> 
++ Q_B<23> Q_B<22> Q_B<21> Q_B<20> Q_B<19> Q_B<18> Q_B<17> Q_B<16> VDD VSS 
++ WL<3> WL<2> WL<1> WL<0> / bitcell_4x
+XI2 BL<3> BL<2> BL<1> BL<0> BL_B<3> BL_B<2> BL_B<1> BL_B<0> Q<15> Q<14> Q<13> 
++ Q<12> Q<11> Q<10> Q<9> Q<8> Q<7> Q<6> Q<5> Q<4> Q<3> Q<2> Q<1> Q<0> Q_B<15> 
++ Q_B<14> Q_B<13> Q_B<12> Q_B<11> Q_B<10> Q_B<9> Q_B<8> Q_B<7> Q_B<6> Q_B<5> 
++ Q_B<4> Q_B<3> Q_B<2> Q_B<1> Q_B<0> VDD VSS WL<3> WL<2> WL<1> WL<0> / 
++ bitcell_4x
+XI1 BL<7> BL<6> BL<5> BL<4> BL_B<7> BL_B<6> BL_B<5> BL_B<4> Q<63> Q<62> Q<61> 
++ Q<60> Q<59> Q<58> Q<57> Q<56> Q<55> Q<54> Q<53> Q<52> Q<51> Q<50> Q<49> 
++ Q<48> Q_B<63> Q_B<62> Q_B<61> Q_B<60> Q_B<59> Q_B<58> Q_B<57> Q_B<56> 
++ Q_B<55> Q_B<54> Q_B<53> Q_B<52> Q_B<51> Q_B<50> Q_B<49> Q_B<48> VDD VSS 
++ WL<7> WL<6> WL<5> WL<4> / bitcell_4x
+XI0 BL<3> BL<2> BL<1> BL<0> BL_B<3> BL_B<2> BL_B<1> BL_B<0> Q<47> Q<46> Q<45> 
++ Q<44> Q<43> Q<42> Q<41> Q<40> Q<39> Q<38> Q<37> Q<36> Q<35> Q<34> Q<33> 
++ Q<32> Q_B<47> Q_B<46> Q_B<45> Q_B<44> Q_B<43> Q_B<42> Q_B<41> Q_B<40> 
++ Q_B<39> Q_B<38> Q_B<37> Q_B<36> Q_B<35> Q_B<34> Q_B<33> Q_B<32> VDD VSS 
++ WL<7> WL<6> WL<5> WL<4> / bitcell_4x
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    bitcell_16x
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT bitcell_16x BL<15> BL<14> BL<13> BL<12> BL<11> BL<10> BL<9> BL<8> 
++ BL<7> BL<6> BL<5> BL<4> BL<3> BL<2> BL<1> BL<0> BL_B<15> BL_B<14> BL_B<13> 
++ BL_B<12> BL_B<11> BL_B<10> BL_B<9> BL_B<8> BL_B<7> BL_B<6> BL_B<5> BL_B<4> 
++ BL_B<3> BL_B<2> BL_B<1> BL_B<0> VDD VSS WL<15> WL<14> WL<13> WL<12> WL<11> 
++ WL<10> WL<9> WL<8> WL<7> WL<6> WL<5> WL<4> WL<3> WL<2> WL<1> WL<0>
+*.PININFO WL<15>:I WL<14>:I WL<13>:I WL<12>:I WL<11>:I WL<10>:I WL<9>:I 
+*.PININFO WL<8>:I WL<7>:I WL<6>:I WL<5>:I WL<4>:I WL<3>:I WL<2>:I WL<1>:I 
+*.PININFO WL<0>:I BL<15>:B BL<14>:B BL<13>:B BL<12>:B BL<11>:B BL<10>:B 
+*.PININFO BL<9>:B BL<8>:B BL<7>:B BL<6>:B BL<5>:B BL<4>:B BL<3>:B BL<2>:B 
+*.PININFO BL<1>:B BL<0>:B BL_B<15>:B BL_B<14>:B BL_B<13>:B BL_B<12>:B 
+*.PININFO BL_B<11>:B BL_B<10>:B BL_B<9>:B BL_B<8>:B BL_B<7>:B BL_B<6>:B 
+*.PININFO BL_B<5>:B BL_B<4>:B BL_B<3>:B BL_B<2>:B BL_B<1>:B BL_B<0>:B VDD:B 
+*.PININFO VSS:B
+XI7 BL<7> BL<6> BL<5> BL<4> BL<3> BL<2> BL<1> BL<0> BL_B<7> BL_B<6> BL_B<5> 
++ BL_B<4> BL_B<3> BL_B<2> BL_B<1> BL_B<0> net6<0> net6<1> net6<2> net6<3> 
++ net6<4> net6<5> net6<6> net6<7> net6<8> net6<9> net6<10> net6<11> net6<12> 
++ net6<13> net6<14> net6<15> net6<16> net6<17> net6<18> net6<19> net6<20> 
++ net6<21> net6<22> net6<23> net6<24> net6<25> net6<26> net6<27> net6<28> 
++ net6<29> net6<30> net6<31> net6<32> net6<33> net6<34> net6<35> net6<36> 
++ net6<37> net6<38> net6<39> net6<40> net6<41> net6<42> net6<43> net6<44> 
++ net6<45> net6<46> net6<47> net6<48> net6<49> net6<50> net6<51> net6<52> 
++ net6<53> net6<54> net6<55> net6<56> net6<57> net6<58> net6<59> net6<60> 
++ net6<61> net6<62> net6<63> net5<0> net5<1> net5<2> net5<3> net5<4> net5<5> 
++ net5<6> net5<7> net5<8> net5<9> net5<10> net5<11> net5<12> net5<13> net5<14> 
++ net5<15> net5<16> net5<17> net5<18> net5<19> net5<20> net5<21> net5<22> 
++ net5<23> net5<24> net5<25> net5<26> net5<27> net5<28> net5<29> net5<30> 
++ net5<31> net5<32> net5<33> net5<34> net5<35> net5<36> net5<37> net5<38> 
++ net5<39> net5<40> net5<41> net5<42> net5<43> net5<44> net5<45> net5<46> 
++ net5<47> net5<48> net5<49> net5<50> net5<51> net5<52> net5<53> net5<54> 
++ net5<55> net5<56> net5<57> net5<58> net5<59> net5<60> net5<61> net5<62> 
++ net5<63> VDD VSS WL<7> WL<6> WL<5> WL<4> WL<3> WL<2> WL<1> WL<0> / bitcell_8x
+XI4 BL<15> BL<14> BL<13> BL<12> BL<11> BL<10> BL<9> BL<8> BL_B<15> BL_B<14> 
++ BL_B<13> BL_B<12> BL_B<11> BL_B<10> BL_B<9> BL_B<8> net1<0> net1<1> net1<2> 
++ net1<3> net1<4> net1<5> net1<6> net1<7> net1<8> net1<9> net1<10> net1<11> 
++ net1<12> net1<13> net1<14> net1<15> net1<16> net1<17> net1<18> net1<19> 
++ net1<20> net1<21> net1<22> net1<23> net1<24> net1<25> net1<26> net1<27> 
++ net1<28> net1<29> net1<30> net1<31> net1<32> net1<33> net1<34> net1<35> 
++ net1<36> net1<37> net1<38> net1<39> net1<40> net1<41> net1<42> net1<43> 
++ net1<44> net1<45> net1<46> net1<47> net1<48> net1<49> net1<50> net1<51> 
++ net1<52> net1<53> net1<54> net1<55> net1<56> net1<57> net1<58> net1<59> 
++ net1<60> net1<61> net1<62> net1<63> net4<0> net4<1> net4<2> net4<3> net4<4> 
++ net4<5> net4<6> net4<7> net4<8> net4<9> net4<10> net4<11> net4<12> net4<13> 
++ net4<14> net4<15> net4<16> net4<17> net4<18> net4<19> net4<20> net4<21> 
++ net4<22> net4<23> net4<24> net4<25> net4<26> net4<27> net4<28> net4<29> 
++ net4<30> net4<31> net4<32> net4<33> net4<34> net4<35> net4<36> net4<37> 
++ net4<38> net4<39> net4<40> net4<41> net4<42> net4<43> net4<44> net4<45> 
++ net4<46> net4<47> net4<48> net4<49> net4<50> net4<51> net4<52> net4<53> 
++ net4<54> net4<55> net4<56> net4<57> net4<58> net4<59> net4<60> net4<61> 
++ net4<62> net4<63> VDD VSS WL<15> WL<14> WL<13> WL<12> WL<11> WL<10> WL<9> 
++ WL<8> / bitcell_8x
+XI6 BL<15> BL<14> BL<13> BL<12> BL<11> BL<10> BL<9> BL<8> BL_B<15> BL_B<14> 
++ BL_B<13> BL_B<12> BL_B<11> BL_B<10> BL_B<9> BL_B<8> net7<0> net7<1> net7<2> 
++ net7<3> net7<4> net7<5> net7<6> net7<7> net7<8> net7<9> net7<10> net7<11> 
++ net7<12> net7<13> net7<14> net7<15> net7<16> net7<17> net7<18> net7<19> 
++ net7<20> net7<21> net7<22> net7<23> net7<24> net7<25> net7<26> net7<27> 
++ net7<28> net7<29> net7<30> net7<31> net7<32> net7<33> net7<34> net7<35> 
++ net7<36> net7<37> net7<38> net7<39> net7<40> net7<41> net7<42> net7<43> 
++ net7<44> net7<45> net7<46> net7<47> net7<48> net7<49> net7<50> net7<51> 
++ net7<52> net7<53> net7<54> net7<55> net7<56> net7<57> net7<58> net7<59> 
++ net7<60> net7<61> net7<62> net7<63> net10<0> net10<1> net10<2> net10<3> 
++ net10<4> net10<5> net10<6> net10<7> net10<8> net10<9> net10<10> net10<11> 
++ net10<12> net10<13> net10<14> net10<15> net10<16> net10<17> net10<18> 
++ net10<19> net10<20> net10<21> net10<22> net10<23> net10<24> net10<25> 
++ net10<26> net10<27> net10<28> net10<29> net10<30> net10<31> net10<32> 
++ net10<33> net10<34> net10<35> net10<36> net10<37> net10<38> net10<39> 
++ net10<40> net10<41> net10<42> net10<43> net10<44> net10<45> net10<46> 
++ net10<47> net10<48> net10<49> net10<50> net10<51> net10<52> net10<53> 
++ net10<54> net10<55> net10<56> net10<57> net10<58> net10<59> net10<60> 
++ net10<61> net10<62> net10<63> VDD VSS WL<7> WL<6> WL<5> WL<4> WL<3> WL<2> 
++ WL<1> WL<0> / bitcell_8x
+XI0 BL<7> BL<6> BL<5> BL<4> BL<3> BL<2> BL<1> BL<0> BL_B<7> BL_B<6> BL_B<5> 
++ BL_B<4> BL_B<3> BL_B<2> BL_B<1> BL_B<0> net3<0> net3<1> net3<2> net3<3> 
++ net3<4> net3<5> net3<6> net3<7> net3<8> net3<9> net3<10> net3<11> net3<12> 
++ net3<13> net3<14> net3<15> net3<16> net3<17> net3<18> net3<19> net3<20> 
++ net3<21> net3<22> net3<23> net3<24> net3<25> net3<26> net3<27> net3<28> 
++ net3<29> net3<30> net3<31> net3<32> net3<33> net3<34> net3<35> net3<36> 
++ net3<37> net3<38> net3<39> net3<40> net3<41> net3<42> net3<43> net3<44> 
++ net3<45> net3<46> net3<47> net3<48> net3<49> net3<50> net3<51> net3<52> 
++ net3<53> net3<54> net3<55> net3<56> net3<57> net3<58> net3<59> net3<60> 
++ net3<61> net3<62> net3<63> net2<0> net2<1> net2<2> net2<3> net2<4> net2<5> 
++ net2<6> net2<7> net2<8> net2<9> net2<10> net2<11> net2<12> net2<13> net2<14> 
++ net2<15> net2<16> net2<17> net2<18> net2<19> net2<20> net2<21> net2<22> 
++ net2<23> net2<24> net2<25> net2<26> net2<27> net2<28> net2<29> net2<30> 
++ net2<31> net2<32> net2<33> net2<34> net2<35> net2<36> net2<37> net2<38> 
++ net2<39> net2<40> net2<41> net2<42> net2<43> net2<44> net2<45> net2<46> 
++ net2<47> net2<48> net2<49> net2<50> net2<51> net2<52> net2<53> net2<54> 
++ net2<55> net2<56> net2<57> net2<58> net2<59> net2<60> net2<61> net2<62> 
++ net2<63> VDD VSS WL<15> WL<14> WL<13> WL<12> WL<11> WL<10> WL<9> WL<8> / 
++ bitcell_8x
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    bitcell_32x
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT bitcell_32x BL<31> BL<30> BL<29> BL<28> BL<27> BL<26> BL<25> BL<24> 
++ BL<23> BL<22> BL<21> BL<20> BL<19> BL<18> BL<17> BL<16> BL<15> BL<14> BL<13> 
++ BL<12> BL<11> BL<10> BL<9> BL<8> BL<7> BL<6> BL<5> BL<4> BL<3> BL<2> BL<1> 
++ BL<0> BL_B<31> BL_B<30> BL_B<29> BL_B<28> BL_B<27> BL_B<26> BL_B<25> 
++ BL_B<24> BL_B<23> BL_B<22> BL_B<21> BL_B<20> BL_B<19> BL_B<18> BL_B<17> 
++ BL_B<16> BL_B<15> BL_B<14> BL_B<13> BL_B<12> BL_B<11> BL_B<10> BL_B<9> 
++ BL_B<8> BL_B<7> BL_B<6> BL_B<5> BL_B<4> BL_B<3> BL_B<2> BL_B<1> BL_B<0> VDD 
++ VSS WL<31> WL<30> WL<29> WL<28> WL<27> WL<26> WL<25> WL<24> WL<23> WL<22> 
++ WL<21> WL<20> WL<19> WL<18> WL<17> WL<16> WL<15> WL<14> WL<13> WL<12> WL<11> 
++ WL<10> WL<9> WL<8> WL<7> WL<6> WL<5> WL<4> WL<3> WL<2> WL<1> WL<0>
+*.PININFO WL<31>:I WL<30>:I WL<29>:I WL<28>:I WL<27>:I WL<26>:I WL<25>:I 
+*.PININFO WL<24>:I WL<23>:I WL<22>:I WL<21>:I WL<20>:I WL<19>:I WL<18>:I 
+*.PININFO WL<17>:I WL<16>:I WL<15>:I WL<14>:I WL<13>:I WL<12>:I WL<11>:I 
+*.PININFO WL<10>:I WL<9>:I WL<8>:I WL<7>:I WL<6>:I WL<5>:I WL<4>:I WL<3>:I 
+*.PININFO WL<2>:I WL<1>:I WL<0>:I BL<31>:B BL<30>:B BL<29>:B BL<28>:B BL<27>:B 
+*.PININFO BL<26>:B BL<25>:B BL<24>:B BL<23>:B BL<22>:B BL<21>:B BL<20>:B 
+*.PININFO BL<19>:B BL<18>:B BL<17>:B BL<16>:B BL<15>:B BL<14>:B BL<13>:B 
+*.PININFO BL<12>:B BL<11>:B BL<10>:B BL<9>:B BL<8>:B BL<7>:B BL<6>:B BL<5>:B 
+*.PININFO BL<4>:B BL<3>:B BL<2>:B BL<1>:B BL<0>:B BL_B<31>:B BL_B<30>:B 
+*.PININFO BL_B<29>:B BL_B<28>:B BL_B<27>:B BL_B<26>:B BL_B<25>:B BL_B<24>:B 
+*.PININFO BL_B<23>:B BL_B<22>:B BL_B<21>:B BL_B<20>:B BL_B<19>:B BL_B<18>:B 
+*.PININFO BL_B<17>:B BL_B<16>:B BL_B<15>:B BL_B<14>:B BL_B<13>:B BL_B<12>:B 
+*.PININFO BL_B<11>:B BL_B<10>:B BL_B<9>:B BL_B<8>:B BL_B<7>:B BL_B<6>:B 
+*.PININFO BL_B<5>:B BL_B<4>:B BL_B<3>:B BL_B<2>:B BL_B<1>:B BL_B<0>:B VDD:B 
+*.PININFO VSS:B
+XI3 BL<31> BL<30> BL<29> BL<28> BL<27> BL<26> BL<25> BL<24> BL<23> BL<22> 
++ BL<21> BL<20> BL<19> BL<18> BL<17> BL<16> BL_B<31> BL_B<30> BL_B<29> 
++ BL_B<28> BL_B<27> BL_B<26> BL_B<25> BL_B<24> BL_B<23> BL_B<22> BL_B<21> 
++ BL_B<20> BL_B<19> BL_B<18> BL_B<17> BL_B<16> VDD VSS WL<15> WL<14> WL<13> 
++ WL<12> WL<11> WL<10> WL<9> WL<8> WL<7> WL<6> WL<5> WL<4> WL<3> WL<2> WL<1> 
++ WL<0> / bitcell_16x
+XI2 BL<31> BL<30> BL<29> BL<28> BL<27> BL<26> BL<25> BL<24> BL<23> BL<22> 
++ BL<21> BL<20> BL<19> BL<18> BL<17> BL<16> BL_B<31> BL_B<30> BL_B<29> 
++ BL_B<28> BL_B<27> BL_B<26> BL_B<25> BL_B<24> BL_B<23> BL_B<22> BL_B<21> 
++ BL_B<20> BL_B<19> BL_B<18> BL_B<17> BL_B<16> VDD VSS WL<31> WL<30> WL<29> 
++ WL<28> WL<27> WL<26> WL<25> WL<24> WL<23> WL<22> WL<21> WL<20> WL<19> WL<18> 
++ WL<17> WL<16> / bitcell_16x
+XI1 BL<15> BL<14> BL<13> BL<12> BL<11> BL<10> BL<9> BL<8> BL<7> BL<6> BL<5> 
++ BL<4> BL<3> BL<2> BL<1> BL<0> BL_B<15> BL_B<14> BL_B<13> BL_B<12> BL_B<11> 
++ BL_B<10> BL_B<9> BL_B<8> BL_B<7> BL_B<6> BL_B<5> BL_B<4> BL_B<3> BL_B<2> 
++ BL_B<1> BL_B<0> VDD VSS WL<15> WL<14> WL<13> WL<12> WL<11> WL<10> WL<9> 
++ WL<8> WL<7> WL<6> WL<5> WL<4> WL<3> WL<2> WL<1> WL<0> / bitcell_16x
+XI0 BL<15> BL<14> BL<13> BL<12> BL<11> BL<10> BL<9> BL<8> BL<7> BL<6> BL<5> 
++ BL<4> BL<3> BL<2> BL<1> BL<0> BL_B<15> BL_B<14> BL_B<13> BL_B<12> BL_B<11> 
++ BL_B<10> BL_B<9> BL_B<8> BL_B<7> BL_B<6> BL_B<5> BL_B<4> BL_B<3> BL_B<2> 
++ BL_B<1> BL_B<0> VDD VSS WL<31> WL<30> WL<29> WL<28> WL<27> WL<26> WL<25> 
++ WL<24> WL<23> WL<22> WL<21> WL<20> WL<19> WL<18> WL<17> WL<16> / bitcell_16x
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    bitcell_64x32
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT bitcell_64x32 BL<31> BL<30> BL<29> BL<28> BL<27> BL<26> BL<25> BL<24> 
++ BL<23> BL<22> BL<21> BL<20> BL<19> BL<18> BL<17> BL<16> BL<15> BL<14> BL<13> 
++ BL<12> BL<11> BL<10> BL<9> BL<8> BL<7> BL<6> BL<5> BL<4> BL<3> BL<2> BL<1> 
++ BL<0> BL_B<31> BL_B<30> BL_B<29> BL_B<28> BL_B<27> BL_B<26> BL_B<25> 
++ BL_B<24> BL_B<23> BL_B<22> BL_B<21> BL_B<20> BL_B<19> BL_B<18> BL_B<17> 
++ BL_B<16> BL_B<15> BL_B<14> BL_B<13> BL_B<12> BL_B<11> BL_B<10> BL_B<9> 
++ BL_B<8> BL_B<7> BL_B<6> BL_B<5> BL_B<4> BL_B<3> BL_B<2> BL_B<1> BL_B<0> VDD 
++ VSS WL<63> WL<62> WL<61> WL<60> WL<59> WL<58> WL<57> WL<56> WL<55> WL<54> 
++ WL<53> WL<52> WL<51> WL<50> WL<49> WL<48> WL<47> WL<46> WL<45> WL<44> WL<43> 
++ WL<42> WL<41> WL<40> WL<39> WL<38> WL<37> WL<36> WL<35> WL<34> WL<33> WL<32> 
++ WL<31> WL<30> WL<29> WL<28> WL<27> WL<26> WL<25> WL<24> WL<23> WL<22> WL<21> 
++ WL<20> WL<19> WL<18> WL<17> WL<16> WL<15> WL<14> WL<13> WL<12> WL<11> WL<10> 
++ WL<9> WL<8> WL<7> WL<6> WL<5> WL<4> WL<3> WL<2> WL<1> WL<0>
+*.PININFO WL<63>:I WL<62>:I WL<61>:I WL<60>:I WL<59>:I WL<58>:I WL<57>:I 
+*.PININFO WL<56>:I WL<55>:I WL<54>:I WL<53>:I WL<52>:I WL<51>:I WL<50>:I 
+*.PININFO WL<49>:I WL<48>:I WL<47>:I WL<46>:I WL<45>:I WL<44>:I WL<43>:I 
+*.PININFO WL<42>:I WL<41>:I WL<40>:I WL<39>:I WL<38>:I WL<37>:I WL<36>:I 
+*.PININFO WL<35>:I WL<34>:I WL<33>:I WL<32>:I WL<31>:I WL<30>:I WL<29>:I 
+*.PININFO WL<28>:I WL<27>:I WL<26>:I WL<25>:I WL<24>:I WL<23>:I WL<22>:I 
+*.PININFO WL<21>:I WL<20>:I WL<19>:I WL<18>:I WL<17>:I WL<16>:I WL<15>:I 
+*.PININFO WL<14>:I WL<13>:I WL<12>:I WL<11>:I WL<10>:I WL<9>:I WL<8>:I WL<7>:I 
+*.PININFO WL<6>:I WL<5>:I WL<4>:I WL<3>:I WL<2>:I WL<1>:I WL<0>:I BL<31>:B 
+*.PININFO BL<30>:B BL<29>:B BL<28>:B BL<27>:B BL<26>:B BL<25>:B BL<24>:B 
+*.PININFO BL<23>:B BL<22>:B BL<21>:B BL<20>:B BL<19>:B BL<18>:B BL<17>:B 
+*.PININFO BL<16>:B BL<15>:B BL<14>:B BL<13>:B BL<12>:B BL<11>:B BL<10>:B 
+*.PININFO BL<9>:B BL<8>:B BL<7>:B BL<6>:B BL<5>:B BL<4>:B BL<3>:B BL<2>:B 
+*.PININFO BL<1>:B BL<0>:B BL_B<31>:B BL_B<30>:B BL_B<29>:B BL_B<28>:B 
+*.PININFO BL_B<27>:B BL_B<26>:B BL_B<25>:B BL_B<24>:B BL_B<23>:B BL_B<22>:B 
+*.PININFO BL_B<21>:B BL_B<20>:B BL_B<19>:B BL_B<18>:B BL_B<17>:B BL_B<16>:B 
+*.PININFO BL_B<15>:B BL_B<14>:B BL_B<13>:B BL_B<12>:B BL_B<11>:B BL_B<10>:B 
+*.PININFO BL_B<9>:B BL_B<8>:B BL_B<7>:B BL_B<6>:B BL_B<5>:B BL_B<4>:B 
+*.PININFO BL_B<3>:B BL_B<2>:B BL_B<1>:B BL_B<0>:B VDD:B VSS:B
+XI1 BL<31> BL<30> BL<29> BL<28> BL<27> BL<26> BL<25> BL<24> BL<23> BL<22> 
++ BL<21> BL<20> BL<19> BL<18> BL<17> BL<16> BL<15> BL<14> BL<13> BL<12> BL<11> 
++ BL<10> BL<9> BL<8> BL<7> BL<6> BL<5> BL<4> BL<3> BL<2> BL<1> BL<0> BL_B<31> 
++ BL_B<30> BL_B<29> BL_B<28> BL_B<27> BL_B<26> BL_B<25> BL_B<24> BL_B<23> 
++ BL_B<22> BL_B<21> BL_B<20> BL_B<19> BL_B<18> BL_B<17> BL_B<16> BL_B<15> 
++ BL_B<14> BL_B<13> BL_B<12> BL_B<11> BL_B<10> BL_B<9> BL_B<8> BL_B<7> BL_B<6> 
++ BL_B<5> BL_B<4> BL_B<3> BL_B<2> BL_B<1> BL_B<0> VDD VSS WL<63> WL<62> WL<61> 
++ WL<60> WL<59> WL<58> WL<57> WL<56> WL<55> WL<54> WL<53> WL<52> WL<51> WL<50> 
++ WL<49> WL<48> WL<47> WL<46> WL<45> WL<44> WL<43> WL<42> WL<41> WL<40> WL<39> 
++ WL<38> WL<37> WL<36> WL<35> WL<34> WL<33> WL<32> / bitcell_32x
+XI0 BL<31> BL<30> BL<29> BL<28> BL<27> BL<26> BL<25> BL<24> BL<23> BL<22> 
++ BL<21> BL<20> BL<19> BL<18> BL<17> BL<16> BL<15> BL<14> BL<13> BL<12> BL<11> 
++ BL<10> BL<9> BL<8> BL<7> BL<6> BL<5> BL<4> BL<3> BL<2> BL<1> BL<0> BL_B<31> 
++ BL_B<30> BL_B<29> BL_B<28> BL_B<27> BL_B<26> BL_B<25> BL_B<24> BL_B<23> 
++ BL_B<22> BL_B<21> BL_B<20> BL_B<19> BL_B<18> BL_B<17> BL_B<16> BL_B<15> 
++ BL_B<14> BL_B<13> BL_B<12> BL_B<11> BL_B<10> BL_B<9> BL_B<8> BL_B<7> BL_B<6> 
++ BL_B<5> BL_B<4> BL_B<3> BL_B<2> BL_B<1> BL_B<0> VDD VSS WL<31> WL<30> WL<29> 
++ WL<28> WL<27> WL<26> WL<25> WL<24> WL<23> WL<22> WL<21> WL<20> WL<19> WL<18> 
++ WL<17> WL<16> WL<15> WL<14> WL<13> WL<12> WL<11> WL<10> WL<9> WL<8> WL<7> 
++ WL<6> WL<5> WL<4> WL<3> WL<2> WL<1> WL<0> / bitcell_32x
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_and2_dec
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_and2_dec A B OUT_L OUT_R VDD VSS
+*.PININFO A:I B:I OUT_L:O OUT_R:O VDD:B VSS:B
+MNM3 OUT_L net2 VSS VSS nmos1v m=1 l=45n w=2.88u
+MNM2 OUT_R net2 VSS VSS nmos1v m=1 l=45n w=2.88u
+MNM1 net2 A net1 VSS nmos1v m=1 l=45n w=1.92u
+MNM0 net1 B VSS VSS nmos1v m=1 l=45n w=1.92u
+MPM3 OUT_L net2 VDD VDD pmos1v m=1 l=45n w=5.76u
+MPM2 OUT_R net2 VDD VDD pmos1v m=1 l=45n w=5.76u
+MPM1 net2 B VDD VDD pmos1v m=1 l=45n w=1.92u
+MPM0 net2 A VDD VDD pmos1v m=1 l=45n w=1.92u
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_dec6_64
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_dec6_64 A<7> A<6> A<5> A<4> A<3> A<2> A<1> A<0> B<7> B<6> B<5> B<4> 
++ B<3> B<2> B<1> B<0> OUT_L<63> OUT_L<62> OUT_L<61> OUT_L<60> OUT_L<59> 
++ OUT_L<58> OUT_L<57> OUT_L<56> OUT_L<55> OUT_L<54> OUT_L<53> OUT_L<52> 
++ OUT_L<51> OUT_L<50> OUT_L<49> OUT_L<48> OUT_L<47> OUT_L<46> OUT_L<45> 
++ OUT_L<44> OUT_L<43> OUT_L<42> OUT_L<41> OUT_L<40> OUT_L<39> OUT_L<38> 
++ OUT_L<37> OUT_L<36> OUT_L<35> OUT_L<34> OUT_L<33> OUT_L<32> OUT_L<31> 
++ OUT_L<30> OUT_L<29> OUT_L<28> OUT_L<27> OUT_L<26> OUT_L<25> OUT_L<24> 
++ OUT_L<23> OUT_L<22> OUT_L<21> OUT_L<20> OUT_L<19> OUT_L<18> OUT_L<17> 
++ OUT_L<16> OUT_L<15> OUT_L<14> OUT_L<13> OUT_L<12> OUT_L<11> OUT_L<10> 
++ OUT_L<9> OUT_L<8> OUT_L<7> OUT_L<6> OUT_L<5> OUT_L<4> OUT_L<3> OUT_L<2> 
++ OUT_L<1> OUT_L<0> OUT_R<63> OUT_R<62> OUT_R<61> OUT_R<60> OUT_R<59> 
++ OUT_R<58> OUT_R<57> OUT_R<56> OUT_R<55> OUT_R<54> OUT_R<53> OUT_R<52> 
++ OUT_R<51> OUT_R<50> OUT_R<49> OUT_R<48> OUT_R<47> OUT_R<46> OUT_R<45> 
++ OUT_R<44> OUT_R<43> OUT_R<42> OUT_R<41> OUT_R<40> OUT_R<39> OUT_R<38> 
++ OUT_R<37> OUT_R<36> OUT_R<35> OUT_R<34> OUT_R<33> OUT_R<32> OUT_R<31> 
++ OUT_R<30> OUT_R<29> OUT_R<28> OUT_R<27> OUT_R<26> OUT_R<25> OUT_R<24> 
++ OUT_R<23> OUT_R<22> OUT_R<21> OUT_R<20> OUT_R<19> OUT_R<18> OUT_R<17> 
++ OUT_R<16> OUT_R<15> OUT_R<14> OUT_R<13> OUT_R<12> OUT_R<11> OUT_R<10> 
++ OUT_R<9> OUT_R<8> OUT_R<7> OUT_R<6> OUT_R<5> OUT_R<4> OUT_R<3> OUT_R<2> 
++ OUT_R<1> OUT_R<0> VDD VSS
+*.PININFO A<7>:I A<6>:I A<5>:I A<4>:I A<3>:I A<2>:I A<1>:I A<0>:I B<7>:I 
+*.PININFO B<6>:I B<5>:I B<4>:I B<3>:I B<2>:I B<1>:I B<0>:I OUT_L<63>:O 
+*.PININFO OUT_L<62>:O OUT_L<61>:O OUT_L<60>:O OUT_L<59>:O OUT_L<58>:O 
+*.PININFO OUT_L<57>:O OUT_L<56>:O OUT_L<55>:O OUT_L<54>:O OUT_L<53>:O 
+*.PININFO OUT_L<52>:O OUT_L<51>:O OUT_L<50>:O OUT_L<49>:O OUT_L<48>:O 
+*.PININFO OUT_L<47>:O OUT_L<46>:O OUT_L<45>:O OUT_L<44>:O OUT_L<43>:O 
+*.PININFO OUT_L<42>:O OUT_L<41>:O OUT_L<40>:O OUT_L<39>:O OUT_L<38>:O 
+*.PININFO OUT_L<37>:O OUT_L<36>:O OUT_L<35>:O OUT_L<34>:O OUT_L<33>:O 
+*.PININFO OUT_L<32>:O OUT_L<31>:O OUT_L<30>:O OUT_L<29>:O OUT_L<28>:O 
+*.PININFO OUT_L<27>:O OUT_L<26>:O OUT_L<25>:O OUT_L<24>:O OUT_L<23>:O 
+*.PININFO OUT_L<22>:O OUT_L<21>:O OUT_L<20>:O OUT_L<19>:O OUT_L<18>:O 
+*.PININFO OUT_L<17>:O OUT_L<16>:O OUT_L<15>:O OUT_L<14>:O OUT_L<13>:O 
+*.PININFO OUT_L<12>:O OUT_L<11>:O OUT_L<10>:O OUT_L<9>:O OUT_L<8>:O OUT_L<7>:O 
+*.PININFO OUT_L<6>:O OUT_L<5>:O OUT_L<4>:O OUT_L<3>:O OUT_L<2>:O OUT_L<1>:O 
+*.PININFO OUT_L<0>:O OUT_R<63>:O OUT_R<62>:O OUT_R<61>:O OUT_R<60>:O 
+*.PININFO OUT_R<59>:O OUT_R<58>:O OUT_R<57>:O OUT_R<56>:O OUT_R<55>:O 
+*.PININFO OUT_R<54>:O OUT_R<53>:O OUT_R<52>:O OUT_R<51>:O OUT_R<50>:O 
+*.PININFO OUT_R<49>:O OUT_R<48>:O OUT_R<47>:O OUT_R<46>:O OUT_R<45>:O 
+*.PININFO OUT_R<44>:O OUT_R<43>:O OUT_R<42>:O OUT_R<41>:O OUT_R<40>:O 
+*.PININFO OUT_R<39>:O OUT_R<38>:O OUT_R<37>:O OUT_R<36>:O OUT_R<35>:O 
+*.PININFO OUT_R<34>:O OUT_R<33>:O OUT_R<32>:O OUT_R<31>:O OUT_R<30>:O 
+*.PININFO OUT_R<29>:O OUT_R<28>:O OUT_R<27>:O OUT_R<26>:O OUT_R<25>:O 
+*.PININFO OUT_R<24>:O OUT_R<23>:O OUT_R<22>:O OUT_R<21>:O OUT_R<20>:O 
+*.PININFO OUT_R<19>:O OUT_R<18>:O OUT_R<17>:O OUT_R<16>:O OUT_R<15>:O 
+*.PININFO OUT_R<14>:O OUT_R<13>:O OUT_R<12>:O OUT_R<11>:O OUT_R<10>:O 
+*.PININFO OUT_R<9>:O OUT_R<8>:O OUT_R<7>:O OUT_R<6>:O OUT_R<5>:O OUT_R<4>:O 
+*.PININFO OUT_R<3>:O OUT_R<2>:O OUT_R<1>:O OUT_R<0>:O VDD:B VSS:B
+XI18<7> A<7> B<7> OUT_L<63> OUT_R<63> VDD VSS / LO_and2_dec
+XI18<6> A<6> B<7> OUT_L<62> OUT_R<62> VDD VSS / LO_and2_dec
+XI18<5> A<5> B<7> OUT_L<61> OUT_R<61> VDD VSS / LO_and2_dec
+XI18<4> A<4> B<7> OUT_L<60> OUT_R<60> VDD VSS / LO_and2_dec
+XI18<3> A<3> B<7> OUT_L<59> OUT_R<59> VDD VSS / LO_and2_dec
+XI18<2> A<2> B<7> OUT_L<58> OUT_R<58> VDD VSS / LO_and2_dec
+XI18<1> A<1> B<7> OUT_L<57> OUT_R<57> VDD VSS / LO_and2_dec
+XI18<0> A<0> B<7> OUT_L<56> OUT_R<56> VDD VSS / LO_and2_dec
+XI17<7> A<7> B<6> OUT_L<55> OUT_R<55> VDD VSS / LO_and2_dec
+XI17<6> A<6> B<6> OUT_L<54> OUT_R<54> VDD VSS / LO_and2_dec
+XI17<5> A<5> B<6> OUT_L<53> OUT_R<53> VDD VSS / LO_and2_dec
+XI17<4> A<4> B<6> OUT_L<52> OUT_R<52> VDD VSS / LO_and2_dec
+XI17<3> A<3> B<6> OUT_L<51> OUT_R<51> VDD VSS / LO_and2_dec
+XI17<2> A<2> B<6> OUT_L<50> OUT_R<50> VDD VSS / LO_and2_dec
+XI17<1> A<1> B<6> OUT_L<49> OUT_R<49> VDD VSS / LO_and2_dec
+XI17<0> A<0> B<6> OUT_L<48> OUT_R<48> VDD VSS / LO_and2_dec
+XI16<7> A<7> B<5> OUT_L<47> OUT_R<47> VDD VSS / LO_and2_dec
+XI16<6> A<6> B<5> OUT_L<46> OUT_R<46> VDD VSS / LO_and2_dec
+XI16<5> A<5> B<5> OUT_L<45> OUT_R<45> VDD VSS / LO_and2_dec
+XI16<4> A<4> B<5> OUT_L<44> OUT_R<44> VDD VSS / LO_and2_dec
+XI16<3> A<3> B<5> OUT_L<43> OUT_R<43> VDD VSS / LO_and2_dec
+XI16<2> A<2> B<5> OUT_L<42> OUT_R<42> VDD VSS / LO_and2_dec
+XI16<1> A<1> B<5> OUT_L<41> OUT_R<41> VDD VSS / LO_and2_dec
+XI16<0> A<0> B<5> OUT_L<40> OUT_R<40> VDD VSS / LO_and2_dec
+XI15<7> A<7> B<4> OUT_L<39> OUT_R<39> VDD VSS / LO_and2_dec
+XI15<6> A<6> B<4> OUT_L<38> OUT_R<38> VDD VSS / LO_and2_dec
+XI15<5> A<5> B<4> OUT_L<37> OUT_R<37> VDD VSS / LO_and2_dec
+XI15<4> A<4> B<4> OUT_L<36> OUT_R<36> VDD VSS / LO_and2_dec
+XI15<3> A<3> B<4> OUT_L<35> OUT_R<35> VDD VSS / LO_and2_dec
+XI15<2> A<2> B<4> OUT_L<34> OUT_R<34> VDD VSS / LO_and2_dec
+XI15<1> A<1> B<4> OUT_L<33> OUT_R<33> VDD VSS / LO_and2_dec
+XI15<0> A<0> B<4> OUT_L<32> OUT_R<32> VDD VSS / LO_and2_dec
+XI14<7> A<7> B<3> OUT_L<31> OUT_R<31> VDD VSS / LO_and2_dec
+XI14<6> A<6> B<3> OUT_L<30> OUT_R<30> VDD VSS / LO_and2_dec
+XI14<5> A<5> B<3> OUT_L<29> OUT_R<29> VDD VSS / LO_and2_dec
+XI14<4> A<4> B<3> OUT_L<28> OUT_R<28> VDD VSS / LO_and2_dec
+XI14<3> A<3> B<3> OUT_L<27> OUT_R<27> VDD VSS / LO_and2_dec
+XI14<2> A<2> B<3> OUT_L<26> OUT_R<26> VDD VSS / LO_and2_dec
+XI14<1> A<1> B<3> OUT_L<25> OUT_R<25> VDD VSS / LO_and2_dec
+XI14<0> A<0> B<3> OUT_L<24> OUT_R<24> VDD VSS / LO_and2_dec
+XI13<7> A<7> B<2> OUT_L<23> OUT_R<23> VDD VSS / LO_and2_dec
+XI13<6> A<6> B<2> OUT_L<22> OUT_R<22> VDD VSS / LO_and2_dec
+XI13<5> A<5> B<2> OUT_L<21> OUT_R<21> VDD VSS / LO_and2_dec
+XI13<4> A<4> B<2> OUT_L<20> OUT_R<20> VDD VSS / LO_and2_dec
+XI13<3> A<3> B<2> OUT_L<19> OUT_R<19> VDD VSS / LO_and2_dec
+XI13<2> A<2> B<2> OUT_L<18> OUT_R<18> VDD VSS / LO_and2_dec
+XI13<1> A<1> B<2> OUT_L<17> OUT_R<17> VDD VSS / LO_and2_dec
+XI13<0> A<0> B<2> OUT_L<16> OUT_R<16> VDD VSS / LO_and2_dec
+XI12<7> A<7> B<1> OUT_L<15> OUT_R<15> VDD VSS / LO_and2_dec
+XI12<6> A<6> B<1> OUT_L<14> OUT_R<14> VDD VSS / LO_and2_dec
+XI12<5> A<5> B<1> OUT_L<13> OUT_R<13> VDD VSS / LO_and2_dec
+XI12<4> A<4> B<1> OUT_L<12> OUT_R<12> VDD VSS / LO_and2_dec
+XI12<3> A<3> B<1> OUT_L<11> OUT_R<11> VDD VSS / LO_and2_dec
+XI12<2> A<2> B<1> OUT_L<10> OUT_R<10> VDD VSS / LO_and2_dec
+XI12<1> A<1> B<1> OUT_L<9> OUT_R<9> VDD VSS / LO_and2_dec
+XI12<0> A<0> B<1> OUT_L<8> OUT_R<8> VDD VSS / LO_and2_dec
+XI8<7> A<7> B<0> OUT_L<7> OUT_R<7> VDD VSS / LO_and2_dec
+XI8<6> A<6> B<0> OUT_L<6> OUT_R<6> VDD VSS / LO_and2_dec
+XI8<5> A<5> B<0> OUT_L<5> OUT_R<5> VDD VSS / LO_and2_dec
+XI8<4> A<4> B<0> OUT_L<4> OUT_R<4> VDD VSS / LO_and2_dec
+XI8<3> A<3> B<0> OUT_L<3> OUT_R<3> VDD VSS / LO_and2_dec
+XI8<2> A<2> B<0> OUT_L<2> OUT_R<2> VDD VSS / LO_and2_dec
+XI8<1> A<1> B<0> OUT_L<1> OUT_R<1> VDD VSS / LO_and2_dec
+XI8<0> A<0> B<0> OUT_L<0> OUT_R<0> VDD VSS / LO_and2_dec
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_and3_dec
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_and3_dec A B C OUT VDD VSS
+*.PININFO A:I B:I C:I OUT:O VDD:B VSS:B
+MPM3 net21 C VDD VDD pmos1v m=1 l=45n w=720n
+MPM1 net21 B VDD VDD pmos1v m=1 l=45n w=720n
+MPM0 net21 A VDD VDD pmos1v m=1 l=45n w=720n
+MPM2 OUT net21 VDD VDD pmos1v m=1 l=45n w=4.32u
+MNM3 net1 C VSS VSS nmos1v m=1 l=45n w=1.08u
+MNM1 net21 A net22 VSS nmos1v m=1 l=45n w=1.08u
+MNM0 net22 B net1 VSS nmos1v m=1 l=45n w=1.08u
+MNM2 OUT net21 VSS VSS nmos1v m=1 l=45n w=2.16u
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_dec3_8
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_dec3_8 In<2> In<1> In<0> In_b<2> In_b<1> In_b<0> OUT<7> OUT<6> 
++ OUT<5> OUT<4> OUT<3> OUT<2> OUT<1> OUT<0> VDD VSS
+*.PININFO In<2>:I In<1>:I In<0>:I In_b<2>:I In_b<1>:I In_b<0>:I OUT<7>:O 
+*.PININFO OUT<6>:O OUT<5>:O OUT<4>:O OUT<3>:O OUT<2>:O OUT<1>:O OUT<0>:O VDD:B 
+*.PININFO VSS:B
+XI7 In_b<0> In_b<1> In<2> OUT<4> VDD VSS / LO_and3_dec
+XI6 In_b<0> In<1> In<2> OUT<6> VDD VSS / LO_and3_dec
+XI5 In<0> In<1> In<2> OUT<7> VDD VSS / LO_and3_dec
+XI4 In<0> In_b<1> In<2> OUT<5> VDD VSS / LO_and3_dec
+XI0 In_b<0> In_b<1> In_b<2> OUT<0> VDD VSS / LO_and3_dec
+XI3 In_b<0> In<1> In_b<2> OUT<2> VDD VSS / LO_and3_dec
+XI2 In<0> In<1> In_b<2> OUT<3> VDD VSS / LO_and3_dec
+XI1 In<0> In_b<1> In_b<2> OUT<1> VDD VSS / LO_and3_dec
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_and4_dec
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_and4_dec A B C D OUT VDD VSS
+*.PININFO A:I B:I C:I D:I OUT:O VDD:B VSS:B
+MPM4 net32 D VDD VDD pmos1v m=1 l=45n w=720n
+MPM2 OUT net32 VDD VDD pmos1v m=1 l=45n w=4.32u
+MPM0 net32 A VDD VDD pmos1v m=1 l=45n w=720n
+MPM1 net32 B VDD VDD pmos1v m=1 l=45n w=720n
+MPM3 net32 C VDD VDD pmos1v m=1 l=45n w=720n
+MNM4 net2 A VSS VSS nmos1v m=1 l=45n w=1.44u
+MNM2 OUT net32 VSS VSS nmos1v m=1 l=45n w=2.16u
+MNM0 net33 B net1 VSS nmos1v m=1 l=45n w=1.44u
+MNM1 net32 D net33 VSS nmos1v m=1 l=45n w=1.44u
+MNM3 net1 C net2 VSS nmos1v m=1 l=45n w=1.44u
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_dec3_8_en
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_dec3_8_en In<2> In<1> In<0> In_b<2> In_b<1> In_b<0> OUT<7> OUT<6> 
++ OUT<5> OUT<4> OUT<3> OUT<2> OUT<1> OUT<0> VDD VSS enable
+*.PININFO In<2>:I In<1>:I In<0>:I In_b<2>:I In_b<1>:I In_b<0>:I enable:I 
+*.PININFO OUT<7>:O OUT<6>:O OUT<5>:O OUT<4>:O OUT<3>:O OUT<2>:O OUT<1>:O 
+*.PININFO OUT<0>:O VDD:B VSS:B
+XI7 In_b<0> In_b<1> In<2> enable OUT<4> VDD VSS / LO_and4_dec
+XI6 In_b<0> In<1> In<2> enable OUT<6> VDD VSS / LO_and4_dec
+XI5 In<0> In<1> In<2> enable OUT<7> VDD VSS / LO_and4_dec
+XI4 In<0> In_b<1> In<2> enable OUT<5> VDD VSS / LO_and4_dec
+XI0 In_b<0> In_b<1> In_b<2> enable OUT<0> VDD VSS / LO_and4_dec
+XI3 In_b<0> In<1> In_b<2> enable OUT<2> VDD VSS / LO_and4_dec
+XI2 In<0> In<1> In_b<2> enable OUT<3> VDD VSS / LO_and4_dec
+XI1 In<0> In_b<1> In_b<2> enable OUT<1> VDD VSS / LO_and4_dec
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_predec
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_predec A_FF<7> A_FF<6> A_FF<5> A_FF<4> A_FF<3> A_FF<2> A_FF_B<7> 
++ A_FF_B<6> A_FF_B<5> A_FF_B<4> A_FF_B<3> A_FF_B<2> VDD VSS WLEN lower<7> 
++ lower<6> lower<5> lower<4> lower<3> lower<2> lower<1> lower<0> upper<7> 
++ upper<6> upper<5> upper<4> upper<3> upper<2> upper<1> upper<0>
+*.PININFO A_FF<7>:I A_FF<6>:I A_FF<5>:I A_FF<4>:I A_FF<3>:I A_FF<2>:I 
+*.PININFO A_FF_B<7>:I A_FF_B<6>:I A_FF_B<5>:I A_FF_B<4>:I A_FF_B<3>:I 
+*.PININFO A_FF_B<2>:I WLEN:I lower<7>:O lower<6>:O lower<5>:O lower<4>:O 
+*.PININFO lower<3>:O lower<2>:O lower<1>:O lower<0>:O upper<7>:O upper<6>:O 
+*.PININFO upper<5>:O upper<4>:O upper<3>:O upper<2>:O upper<1>:O upper<0>:O 
+*.PININFO VDD:B VSS:B
+XI0 A_FF<7> A_FF<6> A_FF<5> A_FF_B<7> A_FF_B<6> A_FF_B<5> upper<7> upper<6> 
++ upper<5> upper<4> upper<3> upper<2> upper<1> upper<0> VDD VSS / LO_dec3_8
+XI1 A_FF<4> A_FF<3> A_FF<2> A_FF_B<4> A_FF_B<3> A_FF_B<2> lower<7> lower<6> 
++ lower<5> lower<4> lower<3> lower<2> lower<1> lower<0> VDD VSS WLEN / 
++ LO_dec3_8_en
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_inv_x1
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_inv_x1 IN OUT VDD VSS
+*.PININFO IN:I OUT:O VDD:B VSS:B
+MNM0 OUT IN VSS VSS nmos1v m=1 l=45n w=120n
+MPM0 OUT IN VDD VDD pmos1v m=1 l=45n w=240n
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    bl_reset_sz
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT bl_reset_sz BL BLB BL_RESET_B VDD VSS
+*.PININFO BL_RESET_B:I BL:B BLB:B VDD:B VSS:B
+MPM4 BLB net1 VDD VDD pmos1v m=1 l=200n w=120n
+MPM3 BL net2 VDD VDD pmos1v m=1 l=200n w=120n
+MPM2 BLB BL_RESET_B BL VDD pmos1v m=1 l=45n w=765n
+MPM1 BL BL_RESET_B VDD VDD pmos1v m=1 l=45n w=550n
+MPM0 BLB BL_RESET_B VDD VDD pmos1v m=1 l=45n w=550n
+XI1 BL net2 VDD VSS / LO_inv_x1
+XI0 BLB net1 VDD VSS / LO_inv_x1
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    bl_reset_io
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT bl_reset_io BL<3> BL<2> BL<1> BL<0> BLB<3> BLB<2> BLB<1> BLB<0> 
++ BL_RESET_B VDD VSS
+*.PININFO BL_RESET_B:I BL<3>:B BL<2>:B BL<1>:B BL<0>:B BLB<3>:B BLB<2>:B 
+*.PININFO BLB<1>:B BLB<0>:B VDD:B VSS:B
+XI6<3> BL<3> BLB<3> BL_RESET_B VDD VSS / bl_reset_sz
+XI6<2> BL<2> BLB<2> BL_RESET_B VDD VSS / bl_reset_sz
+XI6<1> BL<1> BLB<1> BL_RESET_B VDD VSS / bl_reset_sz
+XI6<0> BL<0> BLB<0> BL_RESET_B VDD VSS / bl_reset_sz
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    LO_ff_rowL
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT LO_ff_rowL A<7> A<6> A<5> A_FF<7> A_FF<6> A_FF<5> A_FF_B<7> A_FF_B<6> 
++ A_FF_B<5> CLK CLK_B RD RD_Q VDD VSS WR WR_Q
+*.PININFO A<7>:I A<6>:I A<5>:I CLK:I CLK_B:I RD:I WR:I A_FF<7>:O A_FF<6>:O 
+*.PININFO A_FF<5>:O A_FF_B<7>:O A_FF_B<6>:O A_FF_B<5>:O RD_Q:O WR_Q:O VDD:B 
+*.PININFO VSS:B
+XI6 WR CLK CLK_B net2 wrqb VDD VSS / DFF_in_f
+XI5 RD CLK CLK_B net1 rdqb VDD VSS / DFF_in_f
+XI0<7> A<7> CLK CLK_B aq<7> aqb<7> VDD VSS / DFF_in_f
+XI0<6> A<6> CLK CLK_B aq<6> aqb<6> VDD VSS / DFF_in_f
+XI0<5> A<5> CLK CLK_B aq<5> aqb<5> VDD VSS / DFF_in_f
+XI8 wrqb WR_Q VDD VSS / LO_inv_x8
+XI7 rdqb RD_Q VDD VSS / LO_inv_x8
+XI2<7> aq<7> A_FF_B<7> VDD VSS / LO_inv_x8
+XI2<6> aq<6> A_FF_B<6> VDD VSS / LO_inv_x8
+XI2<5> aq<5> A_FF_B<5> VDD VSS / LO_inv_x8
+XI1<7> aqb<7> A_FF<7> VDD VSS / LO_inv_x8
+XI1<6> aqb<6> A_FF<6> VDD VSS / LO_inv_x8
+XI1<5> aqb<5> A_FF<5> VDD VSS / LO_inv_x8
+.ENDS
+
+************************************************************************
+* Library Name: SRAM
+* Cell Name:    TOP_SRAM_INT
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT TOP_SRAM_INT A<7> A<6> A<5> A<4> A<3> A<2> A<1> A<0> CLK CLK_B 
++ D_input<15> D_input<14> D_input<13> D_input<12> D_input<11> D_input<10> 
++ D_input<9> D_input<8> D_input<7> D_input<6> D_input<5> D_input<4> D_input<3> 
++ D_input<2> D_input<1> D_input<0> D_output<15> D_output<14> D_output<13> 
++ D_output<12> D_output<11> D_output<10> D_output<9> D_output<8> D_output<7> 
++ D_output<6> D_output<5> D_output<4> D_output<3> D_output<2> D_output<1> 
++ D_output<0> RD VDD VSS WR
+*.PININFO A<7>:I A<6>:I A<5>:I A<4>:I A<3>:I A<2>:I A<1>:I A<0>:I CLK:I 
+*.PININFO CLK_B:I D_input<15>:I D_input<14>:I D_input<13>:I D_input<12>:I 
+*.PININFO D_input<11>:I D_input<10>:I D_input<9>:I D_input<8>:I D_input<7>:I 
+*.PININFO D_input<6>:I D_input<5>:I D_input<4>:I D_input<3>:I D_input<2>:I 
+*.PININFO D_input<1>:I D_input<0>:I RD:I WR:I D_output<15>:O D_output<14>:O 
+*.PININFO D_output<13>:O D_output<12>:O D_output<11>:O D_output<10>:O 
+*.PININFO D_output<9>:O D_output<8>:O D_output<7>:O D_output<6>:O 
+*.PININFO D_output<5>:O D_output<4>:O D_output<3>:O D_output<2>:O 
+*.PININFO D_output<1>:O D_output<0>:O VDD:B VSS:B
+XI93 A_FF<1> A_FF<0> A_FF_B<1> A_FF_B<0> RSEL_b_L<3> RSEL_b_L<2> RSEL_b_L<1> 
++ RSEL_b_L<0> RSEL_b_R<3> RSEL_b_R<2> RSEL_b_R<1> RSEL_b_R<0> VDD VSS 
++ WSEL_L<3> WSEL_L<2> WSEL_L<1> WSEL_L<0> WSEL_R<3> WSEL_R<2> WSEL_R<1> 
++ WSEL_R<0> / LO_col_select
+XI74 BLRST_IN BL_RST_b_L BL_RST_b_R VDD VSS / LO_ctrl_blrst_drv
+XI91 SE_DRV SE_L SE_R VDD VSS WE_DRV WE_L WE_R / LO_ctrl_band_drv
+XI90 BLRST_IN CLK RD_Q SE_DRV VDD VSS WE_DRV WLEN WR_Q / LO_ctrl_core
+XI53 BL<48> BL<49> BL<50> BL<51> BLB<48> BLB<49> BLB<50> BLB<51> D_input<12> 
++ CLK CLK_B D_output<12> RSEL_b_R<3> RSEL_b_R<2> RSEL_b_R<1> RSEL_b_R<0> SE_R 
++ VDD VSS WE_R WSEL_R<3> WSEL_R<2> WSEL_R<1> WSEL_R<0> / col_io_sz
+XI48 BL<27> BL<26> BL<25> BL<24> BLB<27> BLB<26> BLB<25> BLB<24> D_input<6> 
++ CLK CLK_B D_output<6> RSEL_b_L<3> RSEL_b_L<2> RSEL_b_L<1> RSEL_b_L<0> SE_L 
++ VDD VSS WE_L WSEL_L<3> WSEL_L<2> WSEL_L<1> WSEL_L<0> / col_io_sz
+XI54 BL<60> BL<61> BL<62> BL<63> BLB<60> BLB<61> BLB<62> BLB<63> D_input<15> 
++ CLK CLK_B D_output<15> RSEL_b_R<3> RSEL_b_R<2> RSEL_b_R<1> RSEL_b_R<0> SE_R 
++ VDD VSS WE_R WSEL_R<3> WSEL_R<2> WSEL_R<1> WSEL_R<0> / col_io_sz
+XI46 BL<31> BL<30> BL<29> BL<28> BLB<31> BLB<30> BLB<29> BLB<28> D_input<7> 
++ CLK CLK_B D_output<7> RSEL_b_L<3> RSEL_b_L<2> RSEL_b_L<1> RSEL_b_L<0> SE_L 
++ VDD VSS WE_L WSEL_L<3> WSEL_L<2> WSEL_L<1> WSEL_L<0> / col_io_sz
+XI42 BL<11> BL<10> BL<9> BL<8> BLB<11> BLB<10> BLB<9> BLB<8> D_input<2> CLK 
++ CLK_B D_output<2> RSEL_b_L<3> RSEL_b_L<2> RSEL_b_L<1> RSEL_b_L<0> SE_L VDD 
++ VSS WE_L WSEL_L<3> WSEL_L<2> WSEL_L<1> WSEL_L<0> / col_io_sz
+XI45 BL<19> BL<18> BL<17> BL<16> BLB<19> BLB<18> BLB<17> BLB<16> D_input<4> 
++ CLK CLK_B D_output<4> RSEL_b_L<3> RSEL_b_L<2> RSEL_b_L<1> RSEL_b_L<0> SE_L 
++ VDD VSS WE_L WSEL_L<3> WSEL_L<2> WSEL_L<1> WSEL_L<0> / col_io_sz
+XI39 BL<7> BL<6> BL<5> BL<4> BLB<7> BLB<6> BLB<5> BLB<4> D_input<1> CLK CLK_B 
++ D_output<1> RSEL_b_L<3> RSEL_b_L<2> RSEL_b_L<1> RSEL_b_L<0> SE_L VDD VSS 
++ WE_L WSEL_L<3> WSEL_L<2> WSEL_L<1> WSEL_L<0> / col_io_sz
+XI51 BL<23> BL<22> BL<21> BL<20> BLB<23> BLB<22> BLB<21> BLB<20> D_input<5> 
++ CLK CLK_B D_output<5> RSEL_b_L<3> RSEL_b_L<2> RSEL_b_L<1> RSEL_b_L<0> SE_L 
++ VDD VSS WE_L WSEL_L<3> WSEL_L<2> WSEL_L<1> WSEL_L<0> / col_io_sz
+XI43 BL<15> BL<14> BL<13> BL<12> BLB<15> BLB<14> BLB<13> BLB<12> D_input<3> 
++ CLK CLK_B D_output<3> RSEL_b_L<3> RSEL_b_L<2> RSEL_b_L<1> RSEL_b_L<0> SE_L 
++ VDD VSS WE_L WSEL_L<3> WSEL_L<2> WSEL_L<1> WSEL_L<0> / col_io_sz
+XI38 BL<3> BL<2> BL<1> BL<0> BLB<3> BLB<2> BLB<1> BLB<0> D_input<0> CLK CLK_B 
++ D_output<0> RSEL_b_L<3> RSEL_b_L<2> RSEL_b_L<1> RSEL_b_L<0> SE_L VDD VSS 
++ WE_L WSEL_L<3> WSEL_L<2> WSEL_L<1> WSEL_L<0> / col_io_sz
+XI56 BL<56> BL<57> BL<58> BL<59> BLB<56> BLB<57> BLB<58> BLB<59> D_input<14> 
++ CLK CLK_B D_output<14> RSEL_b_R<3> RSEL_b_R<2> RSEL_b_R<1> RSEL_b_R<0> SE_R 
++ VDD VSS WE_R WSEL_R<3> WSEL_R<2> WSEL_R<1> WSEL_R<0> / col_io_sz
+XI59 BL<52> BL<53> BL<54> BL<55> BLB<52> BLB<53> BLB<54> BLB<55> D_input<13> 
++ CLK CLK_B D_output<13> RSEL_b_R<3> RSEL_b_R<2> RSEL_b_R<1> RSEL_b_R<0> SE_R 
++ VDD VSS WE_R WSEL_R<3> WSEL_R<2> WSEL_R<1> WSEL_R<0> / col_io_sz
+XI61 BL<32> BL<33> BL<34> BL<35> BLB<32> BLB<33> BLB<34> BLB<35> D_input<8> 
++ CLK CLK_B D_output<8> RSEL_b_R<3> RSEL_b_R<2> RSEL_b_R<1> RSEL_b_R<0> SE_R 
++ VDD VSS WE_R WSEL_R<3> WSEL_R<2> WSEL_R<1> WSEL_R<0> / col_io_sz
+XI62 BL<44> BL<45> BL<46> BL<47> BLB<44> BLB<45> BLB<46> BLB<47> D_input<11> 
++ CLK CLK_B D_output<11> RSEL_b_R<3> RSEL_b_R<2> RSEL_b_R<1> RSEL_b_R<0> SE_R 
++ VDD VSS WE_R WSEL_R<3> WSEL_R<2> WSEL_R<1> WSEL_R<0> / col_io_sz
+XI64 BL<40> BL<41> BL<42> BL<43> BLB<40> BLB<41> BLB<42> BLB<43> D_input<10> 
++ CLK CLK_B D_output<10> RSEL_b_R<3> RSEL_b_R<2> RSEL_b_R<1> RSEL_b_R<0> SE_R 
++ VDD VSS WE_R WSEL_R<3> WSEL_R<2> WSEL_R<1> WSEL_R<0> / col_io_sz
+XI67 BL<36> BL<37> BL<38> BL<39> BLB<36> BLB<37> BLB<38> BLB<39> D_input<9> 
++ CLK CLK_B D_output<9> RSEL_b_R<3> RSEL_b_R<2> RSEL_b_R<1> RSEL_b_R<0> SE_R 
++ VDD VSS WE_R WSEL_R<3> WSEL_R<2> WSEL_R<1> WSEL_R<0> / col_io_sz
+XI94R A<7> A<6> A<5> A<4> A<3> A_FF<7> A_FF<6> A_FF<5> A_FF<4> A_FF<3> 
++ A_FF_B<7> A_FF_B<6> A_FF_B<5> A_FF_B<4> A_FF_B<3> CLK CLK_B VDD VSS / 
++ LO_ff_rowR
+XI1 BL<63> BL<62> BL<61> BL<60> BL<59> BL<58> BL<57> BL<56> BL<55> BL<54> 
++ BL<53> BL<52> BL<51> BL<50> BL<49> BL<48> BL<47> BL<46> BL<45> BL<44> BL<43> 
++ BL<42> BL<41> BL<40> BL<39> BL<38> BL<37> BL<36> BL<35> BL<34> BL<33> BL<32> 
++ BLB<63> BLB<62> BLB<61> BLB<60> BLB<59> BLB<58> BLB<57> BLB<56> BLB<55> 
++ BLB<54> BLB<53> BLB<52> BLB<51> BLB<50> BLB<49> BLB<48> BLB<47> BLB<46> 
++ BLB<45> BLB<44> BLB<43> BLB<42> BLB<41> BLB<40> BLB<39> BLB<38> BLB<37> 
++ BLB<36> BLB<35> BLB<34> BLB<33> BLB<32> VDD VSS WL_R<63> WL_R<62> WL_R<61> 
++ WL_R<60> WL_R<59> WL_R<58> WL_R<57> WL_R<56> WL_R<55> WL_R<54> WL_R<53> 
++ WL_R<52> WL_R<51> WL_R<50> WL_R<49> WL_R<48> WL_R<47> WL_R<46> WL_R<45> 
++ WL_R<44> WL_R<43> WL_R<42> WL_R<41> WL_R<40> WL_R<39> WL_R<38> WL_R<37> 
++ WL_R<36> WL_R<35> WL_R<34> WL_R<33> WL_R<32> WL_R<31> WL_R<30> WL_R<29> 
++ WL_R<28> WL_R<27> WL_R<26> WL_R<25> WL_R<24> WL_R<23> WL_R<22> WL_R<21> 
++ WL_R<20> WL_R<19> WL_R<18> WL_R<17> WL_R<16> WL_R<15> WL_R<14> WL_R<13> 
++ WL_R<12> WL_R<11> WL_R<10> WL_R<9> WL_R<8> WL_R<7> WL_R<6> WL_R<5> WL_R<4> 
++ WL_R<3> WL_R<2> WL_R<1> WL_R<0> / bitcell_64x32
+XI0 BL<31> BL<30> BL<29> BL<28> BL<27> BL<26> BL<25> BL<24> BL<23> BL<22> 
++ BL<21> BL<20> BL<19> BL<18> BL<17> BL<16> BL<15> BL<14> BL<13> BL<12> BL<11> 
++ BL<10> BL<9> BL<8> BL<7> BL<6> BL<5> BL<4> BL<3> BL<2> BL<1> BL<0> BLB<31> 
++ BLB<30> BLB<29> BLB<28> BLB<27> BLB<26> BLB<25> BLB<24> BLB<23> BLB<22> 
++ BLB<21> BLB<20> BLB<19> BLB<18> BLB<17> BLB<16> BLB<15> BLB<14> BLB<13> 
++ BLB<12> BLB<11> BLB<10> BLB<9> BLB<8> BLB<7> BLB<6> BLB<5> BLB<4> BLB<3> 
++ BLB<2> BLB<1> BLB<0> VDD VSS WL_L<63> WL_L<62> WL_L<61> WL_L<60> WL_L<59> 
++ WL_L<58> WL_L<57> WL_L<56> WL_L<55> WL_L<54> WL_L<53> WL_L<52> WL_L<51> 
++ WL_L<50> WL_L<49> WL_L<48> WL_L<47> WL_L<46> WL_L<45> WL_L<44> WL_L<43> 
++ WL_L<42> WL_L<41> WL_L<40> WL_L<39> WL_L<38> WL_L<37> WL_L<36> WL_L<35> 
++ WL_L<34> WL_L<33> WL_L<32> WL_L<31> WL_L<30> WL_L<29> WL_L<28> WL_L<27> 
++ WL_L<26> WL_L<25> WL_L<24> WL_L<23> WL_L<22> WL_L<21> WL_L<20> WL_L<19> 
++ WL_L<18> WL_L<17> WL_L<16> WL_L<15> WL_L<14> WL_L<13> WL_L<12> WL_L<11> 
++ WL_L<10> WL_L<9> WL_L<8> WL_L<7> WL_L<6> WL_L<5> WL_L<4> WL_L<3> WL_L<2> 
++ WL_L<1> WL_L<0> / bitcell_64x32
+XI28 lower<7> lower<6> lower<5> lower<4> lower<3> lower<2> lower<1> lower<0> 
++ upper<7> upper<6> upper<5> upper<4> upper<3> upper<2> upper<1> upper<0> 
++ WL_L<63> WL_L<62> WL_L<61> WL_L<60> WL_L<59> WL_L<58> WL_L<57> WL_L<56> 
++ WL_L<55> WL_L<54> WL_L<53> WL_L<52> WL_L<51> WL_L<50> WL_L<49> WL_L<48> 
++ WL_L<47> WL_L<46> WL_L<45> WL_L<44> WL_L<43> WL_L<42> WL_L<41> WL_L<40> 
++ WL_L<39> WL_L<38> WL_L<37> WL_L<36> WL_L<35> WL_L<34> WL_L<33> WL_L<32> 
++ WL_L<31> WL_L<30> WL_L<29> WL_L<28> WL_L<27> WL_L<26> WL_L<25> WL_L<24> 
++ WL_L<23> WL_L<22> WL_L<21> WL_L<20> WL_L<19> WL_L<18> WL_L<17> WL_L<16> 
++ WL_L<15> WL_L<14> WL_L<13> WL_L<12> WL_L<11> WL_L<10> WL_L<9> WL_L<8> 
++ WL_L<7> WL_L<6> WL_L<5> WL_L<4> WL_L<3> WL_L<2> WL_L<1> WL_L<0> WL_R<63> 
++ WL_R<62> WL_R<61> WL_R<60> WL_R<59> WL_R<58> WL_R<57> WL_R<56> WL_R<55> 
++ WL_R<54> WL_R<53> WL_R<52> WL_R<51> WL_R<50> WL_R<49> WL_R<48> WL_R<47> 
++ WL_R<46> WL_R<45> WL_R<44> WL_R<43> WL_R<42> WL_R<41> WL_R<40> WL_R<39> 
++ WL_R<38> WL_R<37> WL_R<36> WL_R<35> WL_R<34> WL_R<33> WL_R<32> WL_R<31> 
++ WL_R<30> WL_R<29> WL_R<28> WL_R<27> WL_R<26> WL_R<25> WL_R<24> WL_R<23> 
++ WL_R<22> WL_R<21> WL_R<20> WL_R<19> WL_R<18> WL_R<17> WL_R<16> WL_R<15> 
++ WL_R<14> WL_R<13> WL_R<12> WL_R<11> WL_R<10> WL_R<9> WL_R<8> WL_R<7> WL_R<6> 
++ WL_R<5> WL_R<4> WL_R<3> WL_R<2> WL_R<1> WL_R<0> VDD VSS / LO_dec6_64
+XI81 A_FF<7> A_FF<6> A_FF<5> A_FF<4> A_FF<3> A_FF<2> A_FF_B<7> A_FF_B<6> 
++ A_FF_B<5> A_FF_B<4> A_FF_B<3> A_FF_B<2> VDD VSS WLEN lower<7> lower<6> 
++ lower<5> lower<4> lower<3> lower<2> lower<1> lower<0> upper<7> upper<6> 
++ upper<5> upper<4> upper<3> upper<2> upper<1> upper<0> / LO_predec
+XI68 BL<32> BL<33> BL<34> BL<35> BLB<32> BLB<33> BLB<34> BLB<35> BL_RST_b_R 
++ VDD VSS / bl_reset_io
+XI50 BL<23> BL<22> BL<21> BL<20> BLB<23> BLB<22> BLB<21> BLB<20> BL_RST_b_L 
++ VDD VSS / bl_reset_io
+XI52 BL<19> BL<18> BL<17> BL<16> BLB<19> BLB<18> BLB<17> BLB<16> BL_RST_b_L 
++ VDD VSS / bl_reset_io
+XI44 BL<15> BL<14> BL<13> BL<12> BLB<15> BLB<14> BLB<13> BLB<12> BL_RST_b_L 
++ VDD VSS / bl_reset_io
+XI40 BL<7> BL<6> BL<5> BL<4> BLB<7> BLB<6> BLB<5> BLB<4> BL_RST_b_L VDD VSS / 
++ bl_reset_io
+XI49 BL<27> BL<26> BL<25> BL<24> BLB<27> BLB<26> BLB<25> BLB<24> BL_RST_b_L 
++ VDD VSS / bl_reset_io
+XI41 BL<11> BL<10> BL<9> BL<8> BLB<11> BLB<10> BLB<9> BLB<8> BL_RST_b_L VDD 
++ VSS / bl_reset_io
+XI47 BL<31> BL<30> BL<29> BL<28> BLB<31> BLB<30> BLB<29> BLB<28> BL_RST_b_L 
++ VDD VSS / bl_reset_io
+XI35 BL<3> BL<2> BL<1> BL<0> BLB<3> BLB<2> BLB<1> BLB<0> BL_RST_b_L VDD VSS / 
++ bl_reset_io
+XI55 BL<60> BL<61> BL<62> BL<63> BLB<60> BLB<61> BLB<62> BLB<63> BL_RST_b_R 
++ VDD VSS / bl_reset_io
+XI57 BL<56> BL<57> BL<58> BL<59> BLB<56> BLB<57> BLB<58> BLB<59> BL_RST_b_R 
++ VDD VSS / bl_reset_io
+XI58 BL<52> BL<53> BL<54> BL<55> BLB<52> BLB<53> BLB<54> BLB<55> BL_RST_b_R 
++ VDD VSS / bl_reset_io
+XI60 BL<48> BL<49> BL<50> BL<51> BLB<48> BLB<49> BLB<50> BLB<51> BL_RST_b_R 
++ VDD VSS / bl_reset_io
+XI63 BL<44> BL<45> BL<46> BL<47> BLB<44> BLB<45> BLB<46> BLB<47> BL_RST_b_R 
++ VDD VSS / bl_reset_io
+XI65 BL<40> BL<41> BL<42> BL<43> BLB<40> BLB<41> BLB<42> BLB<43> BL_RST_b_R 
++ VDD VSS / bl_reset_io
+XI66 BL<36> BL<37> BL<38> BL<39> BLB<36> BLB<37> BLB<38> BLB<39> BL_RST_b_R 
++ VDD VSS / bl_reset_io
+XI94L A<2> A<1> A<0> A_FF<2> A_FF<1> A_FF<0> A_FF_B<2> A_FF_B<1> A_FF_B<0> CLK 
++ CLK_B RD RD_Q VDD VSS WR WR_Q / LO_ff_rowL
+.ENDS
+

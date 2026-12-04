@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>256 × 16 SRAM in GPDK045</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: a datasheet. One 860px column, hairline rules, mono figures, metal blue accent, dark plates for layout and waveform captures. */
+:root{--paper:#f2f4f1;--ink:#14181c;--muted:#59636b;--rule:#c6ccc7;--accent:#1747c9;--panel:#e7eae6;--plate:#0b0d10;--sheet:#ffffff;
+--display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#101316;--ink:#e7eae7;--muted:#9aa4aa;--rule:#2b3238;--accent:#86a8ff;--panel:#181c20;--plate:#06070a;--sheet:#f4f5f2}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#101316;--ink:#e7eae7;--muted:#9aa4aa;--rule:#2b3238;--accent:#86a8ff;--panel:#181c20;--plate:#06070a;--sheet:#f4f5f2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h2{font-size:1.7rem;font-weight:600;padding-top:14px;border-top:2px solid var(--ink);margin:72px 0 18px}
+h3{font-size:1.05rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:28px 0 8px}
+p{max-width:65ch;margin:0 0 14px}
+a{color:var(--accent)}
+a:focus-visible,.scroll:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+figure{margin:22px 0}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:8px;max-width:70ch}
+.plate{background:var(--plate);padding:8px;border-radius:3px}
+.sheet{background:var(--sheet);padding:14px;border:1px solid var(--rule);border-radius:3px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:500;color:var(--muted);width:42%}
+thead th{font:500 .78rem var(--body);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--ink);width:auto}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--rule);font-size:.9rem}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;padding-top:14px;padding-bottom:14px}
+.top .who{font-weight:600;margin-right:auto}
+.top .who span{font-weight:400;color:var(--muted)}
+.top a{color:var(--ink);text-decoration:none}
+.top a:hover{color:var(--accent);text-decoration:underline}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="who">Felix Lu <span>· MS ECE, Carnegie Mellon</span></div>
+    <a href="#specs">Specs</a>
+    <a href="#how">How it works</a>
+    <a href="#waveforms">Waveforms</a>
+    <a href="#layout">Layout</a>
+    <a href="#timing">Timing</a>
+    <a href="#power">Power</a>
+    <a href="#verification">Verification</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<style>
+.hero{padding:56px 0 8px}
+.eyebrow{font:500 .8rem var(--mono);letter-spacing:.04em;color:var(--muted);margin-bottom:16px}
+h1{font-size:clamp(2.3rem,6.2vw,3.7rem);font-weight:600;letter-spacing:-.01em}
+.lede{font-size:1.2rem;line-height:1.5;margin:18px 0 26px;max-width:60ch}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:0 0 14px}
+.metrics div{padding:14px 14px 14px 0}
+.metrics div+div{border-left:1px solid var(--rule);padding-left:14px}
+.metrics b{display:block;font:500 1.55rem/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.metrics span{font-size:.85rem;color:var(--muted)}
+.note{font-size:.9rem;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px;margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.btn{font:500 .95rem var(--body);padding:9px 16px;border:1px solid var(--ink);border-radius:3px;text-decoration:none;color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary:hover{background:var(--accent);color:var(--paper)}
+@media (max-width:620px){.metrics{grid-template-columns:repeat(2,1fr)}.metrics div:nth-child(3){border-left:0;padding-left:0}.metrics div:nth-child(n+3){border-top:1px solid var(--rule)}}
+</style>
+<section class="hero">
+  <div class="eyebrow">CADENCE GPDK045 · 111 × 45 µm · FALL 2026</div>
+  <h1>256 × 16 SRAM, full custom from bitcell to layout</h1>
+  <p class="lede">A single port 4,096 bit memory macro in a 45 nm process. Every transistor was sized and every cell was drawn by hand, and all results come from the extracted layout.</p>
+  <div class="metrics">
+    <div><b>24 FO4</b><span>cycle time, 816 ps</span></div>
+    <div><b>1.985 mW</b><span>50/50 read and write</span></div>
+    <div><b>4,986 µm²</b><span>total area</span></div>
+    <div><b>210 mV</b><span>read noise margin</span></div>
+  </div>
+  <p class="note">Simulated, not fabricated. GPDK045 is a teaching process with no foundry behind it, so the numbers here are post layout simulation results at 1.0 V and 70 °C.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/felixlu4725/sram-256x16-45nm">Source on GitHub</a>
+    <a class="btn" href="#timing">Timing margins</a>
+  </div>
+  <figure>
+    <div class="plate"><img src="img/layout_top.png" alt="Top level layout of the SRAM: two cell arrays with the row decoder between them and the column circuits along the bottom" width="1705" height="705"></div>
+    <figcaption>The finished layout. Two 64 × 32 cell arrays sit on either side of the row decoder. The column I/O row, the control logic and all 42 pins run along the bottom edge.</figcaption>
+  </figure>
+</section>
+
+<section id="specs">
+  <h2>Specs</h2>
+  <h3>Overview</h3>
+  <table>
+    <tr><th>Capacity</th><td>256 words × 16 bits, single port</td></tr>
+    <tr><th>Array</th><td>64 rows × 64 columns in two halves, 4:1 column mux</td></tr>
+    <tr><th>Interface</th><td>Registered inputs and outputs, one clock and its complement</td></tr>
+    <tr><th>Cycle time</th><td class="num">816 ps (24 FO4), read and write</td></tr>
+    <tr><th>Power</th><td class="num">1.96 mW read · 2.04 mW write · 0.36 µW static</td></tr>
+    <tr><th>Area</th><td class="num">111.3 × 44.8 µm</td></tr>
+    <tr><th>Cell area efficiency</th><td class="num">54.2 %</td></tr>
+  </table>
+  <h3>Circuits</h3>
+  <table>
+    <tr><th>Bitcell</th><td>6T, <span class="num">1.50 × 0.44 µm</span>, read current <span class="num">31 µA</span></td></tr>
+    <tr><th>Row decode</th><td>Two 3 to 8 predecoders, 64 row gates, a word line driver on each side</td></tr>
+    <tr><th>Sense amplifier</th><td>StrongARM latch with an SR latch behind it, one per output bit</td></tr>
+    <tr><th>Output register</th><td>The SR latch is the master stage, followed by one transparent latch</td></tr>
+    <tr><th>Control</th><td>Clock based. Every pulse is the clock or a delayed copy of it, with no replica bitline</td></tr>
+    <tr><th>Routing</th><td>M2 to M6 for signals, M8 and M9 for power</td></tr>
+  </table>
+</section>
+
+<style>
+.steps{list-style:none;padding:0;margin:20px 0 0;counter-reset:s;display:grid;gap:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:54px 1fr;gap:0 8px;padding:16px 0;border-top:1px solid var(--rule)}
+.steps li::before{content:counter(s,decimal-leading-zero);font:500 1.05rem var(--mono);color:var(--accent);padding-top:2px}
+.steps h4{font:600 1.05rem var(--body);margin:0 0 4px}
+.steps p{margin:0;grid-column:2}
+.steps .t{font:400 .85rem var(--mono);color:var(--muted);grid-column:2;margin-top:4px}
+</style>
+<section id="how">
+  <h2>How it works</h2>
+  <p>A read takes one clock cycle and the data appears just after the next rising edge. The times below are measured from the clock edge on the extracted layout.</p>
+  <figure>
+    <div class="sheet"><img src="img/read_path.png" alt="Block diagram of the read path from the address flops through the decoder, array, column mux and sense amp to the output latch" width="1859" height="810"></div>
+  </figure>
+  <ol class="steps">
+    <li><h4>Capture the inputs</h4><p>The address, the read and write requests and the write data are flopped on the rising clock edge. The bitline precharge turns off.</p><div class="t">0 ps</div></li>
+    <li><h4>Decode the row</h4><p>Two predecoders split the 6 bit row address. Only one of them is gated by the word line enable, so that enable drives 8 gates and not 64 rows.</p><div class="t">word line enable at 207 ps</div></li>
+    <li><h4>Turn on the word line</h4><p>The selected row gate drives two word line drivers, one for each half of the array, so each driver sees 32 cells.</p><div class="t">word line at 423 ps</div></li>
+    <li><h4>Let the bitlines split</h4><p>The cell pulls one bitline of its pair down. A 4:1 mux passes the selected column to the sense amp.</p><div class="t">132 ps of development, 137 mV of split</div></li>
+    <li><h4>Sense and hold</h4><p>The sense enable fires a fixed delay after the clock falls. The StrongARM latch resolves the split and the SR latch holds the result.</p><div class="t">sense enable at 555 ps, result at 744 ps</div></li>
+    <li><h4>Drive the output</h4><p>When the clock rises again the output latch opens and the data is valid about 73 ps later.</p><div class="t">816 ps + 73 ps</div></li>
+  </ol>
+  <p style="margin-top:18px">A write uses the same decode path. The write driver pulls one bitline low before the word line rises and holds it until after the word line is off.</p>
+</section>
+
+<style>
+.wave img{min-width:720px}
+</style>
+<section id="waveforms">
+  <h2>Waveforms</h2>
+  <p>These are from the worst case vector, which flips every address bit and every data bit on each access. The read shown follows a read of the opposite data at the opposite address. On a small screen, scroll each capture sideways to follow it in time.</p>
+  <figure class="wave">
+    <div class="plate scroll" tabindex="0"><img src="img/read_decode_waveform.png" alt="Waveform of the clock, address bits, delayed clock, word line enable and word line during a read" width="1500" height="850"></div>
+    <figcaption><b>Decode.</b> Clock, two address bits, the delayed clock, the word line enable and the word line of row 42. Markers are in ps after the clock edge.</figcaption>
+  </figure>
+  <figure class="wave">
+    <div class="plate scroll" tabindex="0"><img src="img/read_sensing_waveform.png" alt="Waveform of the word line, bitline pair, sense amp inputs and sense enable during a read" width="1500" height="850"></div>
+    <figcaption><b>Sensing.</b> Word line, the bitline pair, the sense amp inputs and the sense enable. The bitlines are 137 mV apart when the sense amp fires.</figcaption>
+  </figure>
+  <figure class="wave">
+    <div class="plate scroll" tabindex="0"><img src="img/read_output_waveform.png" alt="Waveform of the sense enable, sense amp output, clock and data output during a read" width="1500" height="850"></div>
+    <figcaption><b>Output.</b> Sense enable, the latched sense amp output, the clock and the data output. The sense amp output settles 72 ps before the next clock edge.</figcaption>
+  </figure>
+</section>
+
+<style>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.pair figure{margin:0}
+@media (max-width:680px){.pair{grid-template-columns:1fr}}
+</style>
+<section id="layout">
+  <h2>Layout</h2>
+  <p>The floorplan is T shaped. Putting the row decoder between the two array halves halves the length of every word line, and the column circuits line up under the bitlines they serve.</p>
+  <figure>
+    <div class="sheet"><img src="img/floorplan_blocks.png" alt="Floorplan showing the two arrays, the row decoder, the bitline reset rows, the column I/O rows and the control blocks with their dimensions" width="2645" height="1231"></div>
+    <figcaption>Floorplan with block dimensions in µm, drawn to scale.</figcaption>
+  </figure>
+  <figure>
+    <div class="sheet"><img src="img/long_wires.png" alt="Floorplan with the long wires drawn on it and a legend of metal layer, width and spacing for each" width="2561" height="1283"></div>
+    <figcaption>The long wires: word lines, bitlines, predecode lines, the precharge buses, the sense and write enable buses and the address lines.</figcaption>
+  </figure>
+  <div class="pair">
+    <figure>
+      <div class="plate"><img src="img/layout_column_io.png" alt="Layout of one column I/O cell" width="790" height="726"></div>
+      <figcaption>One column I/O cell, <span class="num">6.15 × 5.85 µm</span>. There are 16, one per output bit.</figcaption>
+    </figure>
+    <figure>
+      <div class="sheet"><img src="img/column_io_blocks.png" alt="Block diagram of what is inside a column I/O cell" width="1063" height="1056"></div>
+      <figcaption>What is inside it: both column muxes, the sense amp, the write driver, the data in flop and the output latch.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.tl{width:100%;min-width:640px;height:auto;display:block;font-family:var(--mono)}
+.tl text{fill:var(--ink);font-size:12px}
+.tl .lab{font-family:var(--body);font-size:13px}
+.tl .dim{fill:var(--muted)}
+.tl .bar{fill:var(--accent)}
+.tl .clk{fill:var(--muted)}
+.tl .grid{stroke:var(--rule);stroke-width:1}
+.tl .axis{stroke:var(--ink);stroke-width:1}
+.tl .mark{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3}
+.tlbox{border:1px solid var(--rule);border-radius:3px;padding:14px;background:var(--panel)}
+</style>
+<section id="timing">
+  <h2>Timing margins</h2>
+  <p>The control has to keep four things in order: precharge off before the word line, enough time for the bitlines to split, the sense amp done before the next clock edge, and the write driver on for longer than the word line. This is one read cycle at the nominal corner.</p>
+  <figure>
+    <div class="tlbox scroll" tabindex="0">
+      <svg class="tl" viewBox="0 0 800 268" role="img" aria-label="Timeline of one 816 ps read cycle showing when the clock, precharge, word line enable, word line and sense enable are active">
+        <line class="grid" x1="120" y1="20" x2="120" y2="226"/><line class="grid" x1="285" y1="20" x2="285" y2="226"/><line class="grid" x1="450" y1="20" x2="450" y2="226"/><line class="grid" x1="615" y1="20" x2="615" y2="226"/><line class="grid" x1="780" y1="20" x2="780" y2="226"/>
+        <text class="lab" x="0" y="42">Clock high</text><rect class="clk" x="120" y="30" width="330" height="16" rx="2"/>
+        <text class="lab" x="0" y="78">Precharge</text><rect class="bar" x="216.2" y="66" width="190.9" height="16" rx="2"/><text class="dim" x="413" y="78">119 to 355</text>
+        <text class="lab" x="0" y="114">WL enable</text><rect class="bar" x="287.4" y="102" width="275" height="16" rx="2"/><text class="dim" x="568" y="114">207 to 547</text>
+        <text class="lab" x="0" y="150">Word line</text><rect class="bar" x="462.1" y="138" width="257.2" height="16" rx="2"/><text class="dim" x="388" y="150">423 to 741</text>
+        <text class="lab" x="0" y="186">Sense enable</text><rect class="bar" x="568.9" y="174" width="211.1" height="16" rx="2"/><text class="dim" x="494" y="186">from 555</text>
+        <line class="mark" x1="721.8" y1="20" x2="721.8" y2="226"/><text x="726" y="216">result 744</text>
+        <line class="axis" x1="120" y1="226" x2="780" y2="226"/>
+        <text x="120" y="246" text-anchor="middle">0</text><text x="285" y="246" text-anchor="middle">204</text><text x="450" y="246" text-anchor="middle">408</text><text x="615" y="246" text-anchor="middle">612</text><text x="780" y="246" text-anchor="middle">816</text>
+        <text class="dim" x="450" y="264" text-anchor="middle">ps after the rising clock edge</text>
+      </svg>
+    </div>
+    <figcaption>Measured 50 % crossing times on the extracted layout, 1.0 V and 70 °C. The word line is held until the clock falls, so the bitline split is still there when the sense amp fires at any clock period.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Margin</th><th>Measured</th></tr></thead>
+    <tr><td>Precharge off before the word line rises</td><td class="num">69 ps</td></tr>
+    <tr><td>Bitline development before the sense enable</td><td class="num">132 ps</td></tr>
+    <tr><td>Bitline split at the sense enable</td><td class="num">137 mV</td></tr>
+    <tr><td>Sense amp result before the next clock edge</td><td class="num">72 ps</td></tr>
+    <tr><td>Write enable on before the word line</td><td class="num">59 ps</td></tr>
+    <tr><td>Write enable held after the word line turns off</td><td class="num">116 ps</td></tr>
+  </table>
+  <h3>Bitcell stability</h3>
+  <div class="pair">
+    <figure>
+      <div class="plate"><img src="img/snm_butterfly.png" alt="Butterfly curve of the bitcell with the largest square that fits in each lobe" width="1148" height="858"></div>
+    </figure>
+    <div>
+      <p>The read static noise margin is how much DC noise the cell tolerates during a read before it flips. It is the side of the largest square that fits in the smaller lobe of the butterfly curve.</p>
+      <p>The extracted cell gives <span class="num">210 mV</span> with the word line and both bitlines at the supply.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.pw td:nth-child(2){width:90px}
+.pw .b{width:38%}
+.pw .b i{display:block;height:10px;background:var(--accent);border-radius:2px;margin-top:8px}
+@media (max-width:560px){.pw .b{display:none}}
+</style>
+<section id="power">
+  <h2>Power</h2>
+  <p>The limit was 2.0 mW for an even mix of reads and writes at the 24 FO4 clock. The first complete layout used 2.24 mW. Weaker bitline keepers, smaller precharge devices and one fewer row of address flops brought it to 1.985 mW.</p>
+  <table class="pw">
+    <thead><tr><th>Where it goes</th><th>mW</th><th class="b"></th></tr></thead>
+    <tr><td>Bitlines and precharge</td><td class="num">0.63</td><td class="b"><i style="width:100%"></i></td></tr>
+    <tr><td>Column I/O: sense amps, latches, write drivers, data flops</td><td class="num">0.31</td><td class="b"><i style="width:49%"></i></td></tr>
+    <tr><td>Control and enable buses</td><td class="num">0.25</td><td class="b"><i style="width:40%"></i></td></tr>
+    <tr><td>Decoder and word lines</td><td class="num">0.18</td><td class="b"><i style="width:29%"></i></td></tr>
+    <tr><td>Address flops, output wiring, leakage</td><td class="num">0.18</td><td class="b"><i style="width:29%"></i></td></tr>
+  </table>
+  <p style="margin-top:14px;font-size:.9rem;color:var(--muted)">The breakdown is a hand estimate from net capacitance and switching activity. It covers about 1.55 mW of the measured 1.985 mW, and the rest is spread over smaller nets.</p>
+</section>
+
+<section id="verification">
+  <h2>Verification</h2>
+  <p>Every check below ran on the fully extracted layout, with resistance and capacitance on every wire.</p>
+  <table>
+    <thead><tr><th>Check</th><th>Result</th></tr></thead>
+    <tr><td>Functional vector at 1.0 V, 70 °C (816 ps clock)</td><td class="num">34 / 34 reads</td></tr>
+    <tr><td>Functional vector at 1.1 V, 27 °C (576 ps clock)</td><td class="num">34 / 34 reads</td></tr>
+    <tr><td>Functional vector at 1.2 V, 0 °C (480 ps clock)</td><td class="num">34 / 34 reads</td></tr>
+    <tr><td>Worst case vector, every address and data bit toggling</td><td class="num">16 / 16 reads</td></tr>
+    <tr><td>Read right after a write on the same bitlines</td><td class="num">5 / 5 reads</td></tr>
+    <tr><td>Very long clock period, 50 µs per half cycle</td><td class="num">8 / 8 reads</td></tr>
+    <tr><td>Design rule check and layout versus schematic</td><td>Clean</td></tr>
+  </table>
+</section>
+
+<style>
+.dec{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:8px}
+.dec h4{font:600 1.02rem var(--body);margin:0 0 4px}
+.dec p{margin:0;font-size:.97rem}
+@media (max-width:680px){.dec{grid-template-columns:1fr}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.tools li{font:400 .88rem var(--mono);border:1px solid var(--rule);border-radius:3px;padding:5px 10px}
+footer{border-top:1px solid var(--rule);margin-top:80px;padding:22px 0 40px;font-size:.85rem;color:var(--muted)}
+</style>
+<section id="decisions">
+  <h2>Design decisions</h2>
+  <div class="dec">
+    <div><h4>64 × 64, not 128 × 32</h4><p>Halving the rows roughly halves the bitline capacitance. Bitline development is the slowest part of a read, so the shorter bitline was worth a wider column mux.</p></div>
+    <div><h4>Sense enable from the clock</h4><p>With every control edge tied to the clock there is no replica column to design and match. The cost is that a read cannot finish earlier than the clock allows.</p></div>
+    <div><h4>One latch, not an output flop</h4><p>A full flop was too slow for the output window. The SR latch behind the sense amp already holds its value while the clock is high, so it serves as the master stage.</p></div>
+    <div><h4>Gate the predecoder, not the rows</h4><p>This cuts the load on the word line enable from 64 gates to 8. Faster address flops fixed the race it creates, raising that margin from 28 ps to 82 ps.</p></div>
+  </div>
+</section>
+
+<section id="tools">
+  <h2>Tools</h2>
+  <ul class="tools">
+    <li>Cadence Virtuoso</li>
+    <li>Assura DRC / LVS / QRC</li>
+    <li>Spectre X</li>
+    <li>ADE Maestro</li>
+    <li>GPDK045</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Felix Lu. Schematics, netlists and design files are not published.</div>
+</footer>
+
+</body>
+</html>
